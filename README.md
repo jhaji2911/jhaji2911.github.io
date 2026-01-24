@@ -135,4 +135,4 @@ This portfolio was crafted with the same care that Kamaji uses to blend his herb
 
 ---
 
-Made with 💜 and Ghibli magic by [Your Name]
+Made with 💜 and Ghibli magic by Claude+Nishant

@@ -6,87 +6,80 @@ export const items: Array<Project> = [
 	{
 		slug: 'ai-resume-analyzer',
 		color: '#5e95e3',
-		description: `Created the app from scratch starting from orchestrating the architecture, frontend and backend, developed APIs to persist generated data. Designed Schema for backend structure. Created a cutting-edge proof of concept using local LLMs with LangChain in Node.js for custom tasks without added costs.`,
-		shortDescription: `Cutting-edge proof of concept using local LLMs with LangChain in Node.js for custom tasks.`,
+		description: `Architected a proof of concept using Local LLMs and LangChain in Node.js to execute custom NLP tasks without incurring external API costs. Designed the complete backend schema and APIs to persist generated data, orchestrating the application architecture from scratch. Implemented efficient data processing pipelines and created intuitive interfaces for resume analysis and insights extraction.`,
+		shortDescription: `AI-powered resume analysis using Local LLMs and LangChain for cost-effective NLP tasks`,
 		links: [{ to: 'https://github.com/jhaji2911/AI-resume-analyzer', label: 'GitHub' }],
 		logo: Assets.NodeJs,
 		name: 'AI Resume Analyzer',
 		period: {
-			from: new Date(2024, 0), // Start date in 2024
+			from: new Date(2024, 0),
 		},
 		skills: getSkills('nodejs', 'ts', 'reactjs'),
-		type: 'Full stack app'
+		type: 'AI/ML Application',
+		screenshots: []
 	},
 	{
-		slug: 'arthfc-loan-app',
-		color: '#8e44ad',
-		description: `Created the entire app and website from scratch with React Native and ReactJS, added end-to-end encryption for security, implemented a reusable structure for ad hoc changes, and ensured type-safety in the API layer to handle backend changes seamlessly.`,
-		shortDescription: `Complete mobile and web app development with security and flexibility.`,
-		links: [],
-		logo: Assets.ReactNative,
-		name: 'ARTHFC Loan Mobile and Web App',
-		period: {
-			from: new Date(2023, 0), // Start date in 2023
-		},
-		skills: getSkills('react-native', 'reactjs', 'zustand', 'react-query'),
-		type: 'Mobile and Web App'
-	},
-	{
-		slug: 'bentley-learning-management-system',
-		color: '#3498db',
-		description: `Developed a robust learning management system for architectural software. Designed custom components, enhanced system resilience with multi-instance software, provided long-term support, and conducted R&D on AI/ML add-ons.`,
-		shortDescription: `Learning management system with resilient architecture and AI/ML add-ons.`,
-		links: [],
-		logo: Assets.Unknown,
-		name: 'Bentley Learning Management System',
-		period: {
-			from: new Date(2021, 0), // Start date in 2021
-			to: new Date(2023, 11), // End date in 2023
-		},
-		skills: getSkills('nextjs', 'react', 'react-native', 'nodejs'),
-		type: 'Full stack app'
-	},
-	{
-		slug: 'terril-bridgemarc-healthcare-frontend',
-		color: '#e67e22',
-		description: `Developed custom components for healthcare, ensured frontend security and compliance, mentored team members, and structured the solution for performance and security.`,
-		shortDescription: `Secure frontend solution with a focus on healthcare industry standards.`,
-		links: [],
-		logo: Assets.ReactJs,
-		name: 'Terril Bridgemarc Healthcare Frontend',
-		period: {
-			from: new Date(2023, 0), // Start date in 2023
-		},
-		skills: getSkills('nextjs', 'react'),
-		type: 'Frontend'
-	},
-	{
-		slug: 'txtsmarter-secure-app',
-		color: '#9b59b6',
-		description: `Developed an end-to-end encrypted application with transaction safety, resolved critical bugs, collaborated across domains, and built highly scalable frontend and backend microservices.`,
-		shortDescription: `End-to-end encrypted, transaction-safe app with a scalable architecture.`,
-		links: [],
-		logo: Assets.VueJs,
-		name: 'txtSmarter Secure Application',
-		period: {
-			from: new Date(2023, 0), // Start date in 2023
-		},
-		skills: getSkills('vue', 'nodejs'),
-		type: 'Full stack app'
-	},
-	{
-		slug: 'logitech-data-interface',
+		slug: 'logitech-data-platform',
 		color: '#2ecc71',
-		description: `Translated complex business requirements, designed interfaces for large data volumes, implemented caching, streamlined processes with stakeholders, and revamped UI and backend for usability.`,
-		shortDescription: `Advanced data processing interface with caching and enhanced usability.`,
+		description: `Designed advanced user interfaces capable of processing and visualizing large data volumes for Logitech's IoT ecosystem. Implemented robust caching strategies to ensure system scalability and streamlined processes through direct stakeholder consultation. Translated complex business requirements into technical solutions with enhanced usability through complete UI and backend revamps.`,
+		shortDescription: `Enterprise data processing platform with advanced visualization and caching strategies`,
 		links: [],
 		logo: Assets.VueJs,
-		name: 'Logitech Data Interface',
+		name: 'Logitech Data Processing Platform',
 		period: {
-			from: new Date(2023, 0), // Start date in 2023
+			from: new Date(2023, 0),
+			to: new Date(2024, 11)
 		},
 		skills: getSkills('vue', 'moleculer', 'nodejs'),
-		type: 'Full stack app'
+		type: 'Enterprise Platform',
+		screenshots: []
+	},
+	{
+		slug: 'arthfc-fintech-app',
+		color: '#8e44ad',
+		description: `Developed a secure Fintech mobile and web application featuring end-to-end encryption for sensitive financial data. Implemented full type-safety in the API layer to seamlessly handle backend changes and created a reusable architecture for ad-hoc client requirements. Built from scratch with React Native and ReactJS, ensuring compliance with financial industry security standards.`,
+		shortDescription: `Secure Fintech application with end-to-end encryption and type-safe architecture`,
+		links: [],
+		logo: Assets.ReactNative,
+		name: 'ARTHFC Loan Application',
+		period: {
+			from: new Date(2023, 0),
+			to: new Date(2024, 5)
+		},
+		skills: getSkills('react-native', 'reactjs', 'ts'),
+		type: 'Fintech Application',
+		screenshots: []
+	},
+	{
+		slug: 'bentley-lms',
+		color: '#3498db',
+		description: `Developed a cutting-edge Learning Management System (LMS) for architectural software, enhancing system resilience via multi-instance architecture. Conducted R&D on AI/ML add-ons and provided long-term support for enterprise clients. Created custom components optimized for complex architectural training modules and implemented scalable content delivery mechanisms.`,
+		shortDescription: `Enterprise LMS with multi-instance architecture and AI/ML integration research`,
+		links: [],
+		logo: Assets.Unknown,
+		name: 'Bentley Systems LMS',
+		period: {
+			from: new Date(2021, 0),
+			to: new Date(2023, 11)
+		},
+		skills: getSkills('nextjs', 'reactjs', 'nodejs'),
+		type: 'E-Learning Platform',
+		screenshots: []
+	},
+	{
+		slug: 'healthmachine-platform',
+		color: '#e74c3c',
+		description: `Leading the maintenance and feature expansion of the HealthMachine platform built with React, Node.js, and Ruby on Rails. Architecting and maintaining a scalable hybrid mobile platform using React Native, integrating high-performance native modules via Kotlin and Swift. Ensuring high availability and state-of-the-art reliability for healthcare operations while pioneering AI-driven development workflows.`,
+		shortDescription: `Healthcare platform with hybrid mobile architecture and AI-driven workflows`,
+		links: [{ to: 'https://avegen.com/', label: 'Avegen Health' }],
+		logo: Assets.ReactJs,
+		name: 'HealthMachine Platform',
+		period: {
+			from: new Date(2025, 0)
+		},
+		skills: getSkills('reactjs', 'react-native', 'nodejs', 'rust'),
+		type: 'Healthcare Platform',
+		screenshots: []
 	}
 ];
 

@@ -48,11 +48,16 @@
 		const mX = ev.clientX - cX;
 		const mY = ev.clientY - cY;
 
-		const rY = ((tiltDegree * mX) / (width / 2)).toFixed(2);
-		const rX = ((-1 * (tiltDegree * mY)) / (height / 2)).toFixed(2);
+		// Enhanced 3D tilt with more dramatic effect
+		const rY = ((tiltDegree * 1.5 * mX) / (width / 2)).toFixed(2);
+		const rX = ((-1 * (tiltDegree * 1.5 * mY)) / (height / 2)).toFixed(2);
 
 		el.style.setProperty('--rot-x', `${rX}deg`);
 		el.style.setProperty('--rot-y', `${rY}deg`);
+		
+		// Add depth translation based on mouse position
+		const translateZ = Math.sqrt(mX * mX + mY * mY) / 10;
+		el.style.setProperty('--translate-z', `${translateZ}px`);
 	};
 
 	onMount(() => {
@@ -90,11 +95,65 @@
 
 		--rot-x: 0;
 		--rot-y: 0;
+		--translate-z: 0;
 
 		background: linear-gradient(90deg, var(--main) 0%, var(--main) 60%, var(--main-60) 100%),
 			no-repeat right 40% / 40% var(--bg-img);
 
+		/* Enhanced 3D effects */
+		box-shadow: 
+			0 10px 30px rgba(244, 197, 66, 0.1),
+			0 2px 8px rgba(0, 0, 0, 0.2);
+		transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1), box-shadow 0.4s ease;
+		transform-style: preserve-3d;
+
 		&-bg-img {
+			position: relative;
+			transform-style: preserve-3d;
+			
+			/* 3D depth layers */
+			&::before {
+				content: '';
+				position: absolute;
+				top: -5px;
+				left: -5px;
+				right: -5px;
+				bottom: -5px;
+				background: linear-gradient(
+					135deg,
+					rgba(244, 197, 66, 0.1) 0%,
+					rgba(124, 82, 149, 0.1) 100%
+				);
+				border-radius: 15px;
+				transform: translateZ(-10px);
+				opacity: 0;
+				transition: opacity 0.3s ease;
+				pointer-events: none;
+			}
+			
+			/* Bathhouse tile pattern overlay with 3D depth */
+			&::after {
+				content: '';
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				background-image: 
+					repeating-linear-gradient(
+						45deg,
+						transparent,
+						transparent 10px,
+						rgba(244, 197, 66, 0.03) 10px,
+						rgba(244, 197, 66, 0.03) 11px
+					);
+				border-radius: 15px;
+				pointer-events: none;
+				opacity: 0;
+				transition: opacity 0.3s ease;
+				transform: translateZ(5px);
+			}
+			
 			&:hover {
 				background-color: var(--bg-color);
 				background-image: radial-gradient(
@@ -102,12 +161,29 @@
 					var(--drop-color),
 					transparent
 				);
+				
+				&::before,
+				&::after {
+					opacity: 1;
+				}
 			}
 		}
 
 		&:hover {
-			transform: perspective(1000px) rotateX(var(--rot-x)) rotateY(var(--rot-y)) scale(1.01);
+			transform: 
+				perspective(1200px) 
+				rotateX(var(--rot-x)) 
+				rotateY(var(--rot-y)) 
+				translateZ(var(--translate-z))
+				scale(1.02);
 			border-color: var(--border-hover);
+			
+			/* Dramatic 3D shadow effect */
+			box-shadow: 
+				0 20px 60px rgba(244, 197, 66, 0.3), 
+				0 0 40px rgba(124, 82, 149, 0.2),
+				0 5px 15px rgba(0, 0, 0, 0.3),
+				inset 0 1px 0 rgba(255, 255, 255, 0.1);
 		}
 	}
 </style>

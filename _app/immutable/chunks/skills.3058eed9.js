@@ -1,4 +1,4 @@
-import{A as a}from"./UIcon.f8b86e79.js";const p=`# Svelte
+import{A as a}from"./UIcon.752b9e29.js";const p=`# Svelte
 
 ---
 

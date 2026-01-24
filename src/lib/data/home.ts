@@ -7,7 +7,8 @@ export const name = 'Nishant';
 
 export const lastName = 'Jha';
 
-export const description = `A skilled full-stack developer focused on complex backend challenges, known for crafting scalable, secure solutions. With expertise in JavaScript frameworks and Rust, they drive innovation and deliver practical, high-quality results through strong client and team collaboration.`;
+// Senior Software Engineer with AI specialization
+export const description = `Senior Software Engineer with 5 years architecting high-performance web and mobile solutions. Specialized in integrating AI into enterprise workflows through Agentic development and Local LLMs. Expert in Full Stack development with React, Node.js, and Rust, delivering scalable systems for Fintech, Healthcare, and IoT. Like Chihiro navigating the bathhouse, I transform complex challenges into elegant solutions.`;
 
 export const links: Array<{ platform: Platform; link: string }> = [
 	{ platform: Platform.GitHub, link: 'https://github.com/jhaji2911' },

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nishant Jha · Field Survey</title>
+<meta name="description" content="Nishant Jha, Senior Analyst at Kimberly-Clark. Six years of shipping software, from fintech and healthcare to local-first AI, multiverses in Rust and towns of AI residents.">
+<meta property="og:title" content="Nishant Jha · Field Survey">
+<meta property="og:description" content="Six years of shipping software, drawn as a topographic survey. Ride the route, open the expeditions.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#EEE8DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D110F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  try { var t = localStorage.getItem('survey-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#route">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="17" rx="13" ry="10"/><ellipse cx="15" cy="16" rx="8.5" ry="6"/><ellipse cx="14.5" cy="15.5" rx="4" ry="2.6"/><circle cx="14.5" cy="15.5" r="1.1" class="peak"/></svg>
+    <span>Nishant Jha</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#route"><i>A1</i>Route</a>
+    <a href="#expeditions"><i>B2</i>Expeditions</a>
+    <a href="#instruments"><i>C3</i>Instruments</a>
+    <a href="#basecamp"><i>D4</i>Base camp</a>
+  </nav>
+  <button class="theme" type="button" aria-label="Switch between day and night survey">
+    <span class="theme-day">Day survey</span><span class="theme-night">Night survey</span>
+  </button>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <canvas id="terrain" aria-hidden="true"></canvas>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+    <p class="sheet-id" aria-hidden="true">Sheet 01 of 06 <b>·</b> Western Ghats <b>·</b> Contour interval: one idea</p>
+
+    <div class="hero-content">
+      <p class="kicker"><span class="dot"></span>Senior Analyst at Kimberly-Clark<span class="yrs"> <b>·</b> 6+ years shipping</span></p>
+      <h1>Nishant<br><em>Jha</em></h1>
+      <p class="lede">I map messy systems and build roads through them. Fintech, healthcare, IoT and e-learning by day for six years. After hours, things that think for themselves: towns of AI residents, multiverses in Rust, meshes of local models.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#route">Ride the route <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="#expeditions">Open the expeditions</a>
+      </div>
+    </div>
+
+    <div class="readout" aria-hidden="true">
+      <span id="ro-lat">18.7514° N</span>
+      <span id="ro-lon">73.4062° E</span>
+      <span id="ro-elev">elev 642 m</span>
+    </div>
+
+    <div class="compass" aria-hidden="true">
+      <svg viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="34" class="c-ring"/>
+        <circle cx="40" cy="40" r="27" class="c-ring c-thin"/>
+        <g class="c-ticks"></g>
+        <text x="40" y="12" text-anchor="middle">N</text>
+        <g id="needle"><path d="M40 14 L45 40 L40 46 L35 40 Z" class="c-north"/><path d="M40 66 L45 40 L40 34 L35 40 Z" class="c-south"/></g>
+        <circle cx="40" cy="40" r="2.2" class="c-pin"/>
+      </svg>
+    </div>
+
+    <div class="scalebar" aria-hidden="true">
+      <div class="sb-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="sb-labels"><span>0</span><span>2</span><span>4</span><span>6 yrs</span></div>
+    </div>
+
+    <p class="hint" aria-hidden="true"><span class="hint-fine">Move to raise the terrain</span><span class="hint-touch">Drag to raise the terrain</span></p>
+  </section>
+
+  <!-- ============ MOTTO ============ -->
+  <section class="motto" aria-label="Motto">
+    <p class="motto-line" id="motto">
+      <span>Think.</span> <span>Build.</span> <span>Ship.</span> <span>Break.</span> <span class="em">Build again.</span>
+    </p>
+    <p class="motto-note">The only loop I trust. Everything below went round it at least twice.</p>
+  </section>
+
+  <!-- ============ ROUTE ============ -->
+  <section class="route" id="route">
+    <header class="sec-head">
+      <span class="sec-no">A1</span>
+      <h2>The route <em>so far</em></h2>
+      <p>Five waypoints, 2018 to now. Scroll and the rider follows.</p>
+    </header>
+
+    <div class="road" id="road">
+      <svg class="road-svg" aria-hidden="true">
+        <path class="road-bed"/>
+        <path class="road-ink"/>
+        <g class="rider"><circle r="11" class="rider-halo"/><circle r="5" class="rider-core"/><path d="M0 -15 L4 -9 L-4 -9 Z" class="rider-nose"/></g>
+      </svg>
+
+      <ol class="stops">
+        <li class="stop">
+          <span class="wp" aria-hidden="true"></span>
+          <article class="stop-card">
+            <p class="stop-meta"><span>WP-01</span><span>2018 to 2021</span><span>Mumbai</span></p>
+            <h3>Trailhead</h3>
+            <p class="role">BSc Information Technology · Pillai College</p>
+            <p>Graduated with an 8.90 CGPA. Served as Tech Secretary of the Student Council in 2021. C, data structures, embedded systems, and too many side projects.</p>
+          </article>
+        </li>
+        <li class="stop">
+          <span class="wp" aria-hidden="true"></span>
+          <article class="stop-card">
+            <p class="stop-meta"><span>WP-02</span><span>2020</span><span>Remote</span></p>
+            <h3>First switchback</h3>
+            <p class="role">Open source, nights and weekends</p>
+            <p>Started shipping in public: a Covid-19 tracker PWA, real-time facial landmarks in TensorFlow.js, a MERN-G social app. Learned that shipping beats polishing.</p>
+            <ul class="tags"><li>React</li><li>Node</li><li>TensorFlow.js</li></ul>
+          </article>
+        </li>
+        <li class="stop">
+          <span class="wp" aria-hidden="true"></span>
+          <article class="stop-card">
+            <p class="stop-meta"><span>WP-03</span><span>2021 to 2024</span><span>Pune</span></p>
+            <h3>Bluebenz Digitization</h3>
+            <p class="role">Full Stack Developer</p>
+            <p>Four years, four industries. A data platform for Logitech's IoT ecosystem built to visualise large volumes with aggressive caching. A loan app for ARTHFC with end-to-end encryption and a fully type-safe API layer. A multi-instance LMS for Bentley Systems. A resume analyzer on local LLMs before that was cool.</p>
+            <ul class="tags"><li>Vue</li><li>React Native</li><li>Next.js</li><li>Node</li><li>LangChain</li></ul>
+          </article>
+        </li>
+        <li class="stop">
+          <span class="wp" aria-hidden="true"></span>
+          <article class="stop-card">
+            <p class="stop-meta"><span>WP-04</span><span>2025</span><span>Pune</span></p>
+            <h3>Avegen Health</h3>
+            <p class="role">Senior Software Engineer</p>
+            <p>Led the HealthMachine platform across React, Node and Rails. Kept a hybrid React Native app fast with native modules in Kotlin and Swift. Brought AI-driven development workflows to the team and held the line on code quality through review and mentoring.</p>
+            <ul class="tags"><li>React Native</li><li>Kotlin</li><li>Swift</li><li>Rust</li></ul>
+          </article>
+        </li>
+        <li class="stop stop-now">
+          <span class="wp" aria-hidden="true"></span>
+          <article class="stop-card">
+            <p class="stop-meta"><span>WP-05</span><span>Now</span><span class="live">You are here</span></p>
+            <h3>Kimberly-Clark</h3>
+            <p class="role">Senior Analyst</p>
+            <p>Where engineering meets the business of a global consumer-goods company. Off the clock, the same instinct built Nexus SCM, an agentic decision desk for supply-chain risk.</p>
+            <ul class="tags"><li>Analytics</li><li>Supply chain</li><li>Agentic tooling</li></ul>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ EXPEDITIONS ============ -->
+  <section class="expeditions" id="expeditions">
+    <header class="sec-head">
+      <span class="sec-no">B2</span>
+      <h2>Expeditions</h2>
+      <p>Things I built because I wanted to see if they could exist. Each plate is drawn live in your browser.</p>
+    </header>
+
+    <article class="exp">
+      <figure class="plate">
+        <canvas data-plate="multiverse" aria-hidden="true"></canvas>
+        <figcaption><span>Plate 01</span><span class="plate-live" data-label="multiverse">universe #1</span></figcaption>
+      </figure>
+      <div class="exp-body">
+        <p class="exp-meta"><span>Rust · Python · Browser</span><span>2026</span></p>
+        <h3>Pantheon <em>Multiverse</em></h3>
+        <p class="exp-lede">A multiverse that starts from nothing and is only ever observed. Nothing is told to copy itself. Some universes come alive anyway.</p>
+        <ul class="facts">
+          <li>Each universe is a torus of byte tapes under its own novel physics. Self-replicators arise from random matter, spread, mutate and compete.</li>
+          <li>Deterministic to the cell: any thread count, on any device, produces the same history, and <code>cargo test</code> checks it.</li>
+          <li>Minds arise bound to the strongest forms, discover their universe's laws by experiment, and pass on only a distilled canon.</li>
+        </ul>
+        <p class="exp-links"><a href="https://github.com/jhaji2911/pantheon-multiverse" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </article>
+
+    <article class="exp">
+      <figure class="plate">
+        <canvas data-plate="town" aria-hidden="true"></canvas>
+        <figcaption><span>Plate 02</span><span class="plate-live" data-label="town">06:00 · dawn</span></figcaption>
+      </figure>
+      <div class="exp-body">
+        <p class="exp-meta"><span>Python · three.js · WebGPU</span><span>2026</span></p>
+        <h3>Pantheon <em>Town</em></h3>
+        <p class="exp-lede">A 3D town of AI residents who plan their days, form relationships and propose research. You can read any of their minds.</p>
+        <ul class="facts">
+          <li>Every moment is perceive, decide, act, validated by the world. No speaking out of earshot. Needs are restored only by what actually happened.</li>
+          <li>Each decision has an evidence graph: the memories, tool runs and conversations behind it, and which model served it.</li>
+          <li>Stdlib-only Python server, three.js on WebGPU, no build step. Runs on any OpenAI-compatible endpoint, including Ollama.</li>
+        </ul>
+        <p class="exp-links"><a href="https://github.com/jhaji2911/pantheon" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </article>
+
+    <article class="exp">
+      <figure class="plate">
+        <canvas data-plate="mesh" aria-hidden="true"></canvas>
+        <figcaption><span>Plate 03</span><span class="plate-live" data-label="mesh">4 nodes online</span></figcaption>
+      </figure>
+      <div class="exp-body">
+        <p class="exp-meta"><span>Rust · Tauri 2 · React</span><span>2026</span></p>
+        <h3>infer<em>N</em></h3>
+        <p class="exp-lede">One mesh of AI across every device you own. The best node answers, and when one dies the mesh routes around it.</p>
+        <ul class="facts">
+          <li>Pair with a six-digit code: SPAKE2 key exchange, then every message is sealed with ChaCha20-Poly1305.</li>
+          <li>Each request says how far its data may travel (<code>device</code>, <code>mesh</code> or <code>cloud</code>), and the router enforces that before anything else.</li>
+          <li>Three failures in a row and a node sits out until it recovers. 118 tests, live on a laptop and a Pixel 9.</li>
+        </ul>
+        <p class="exp-links"><span class="soon">Repository opening soon</span></p>
+      </div>
+    </article>
+
+    <article class="exp">
+      <figure class="plate">
+        <canvas data-plate="ghost" aria-hidden="true"></canvas>
+        <figcaption><span>Plate 04</span><span class="plate-live" data-label="ghost">0 secrets seen by agent</span></figcaption>
+      </figure>
+      <div class="exp-body">
+        <p class="exp-meta"><span>Go · Rust · eBPF</span><span>2026</span></p>
+        <h3>Ghost<em>Key</em></h3>
+        <p class="exp-lede">Agents send the ghost. Servers get the key. Your AI agent never holds a real API key, so it can't leak one.</p>
+        <ul class="facts">
+          <li>The agent gets a placeholder like <code>GHOST::openai-prod</code>. A local TLS proxy swaps in the real secret on the wire.</li>
+          <li>File and env vaults, an audit log and a credential scanner. Installs with Homebrew.</li>
+          <li>Its sibling, Ouroboros, does the same swap inside the kernel with a cgroup eBPF egress hook.</li>
+        </ul>
+        <p class="exp-links"><a href="https://github.com/jhaji2911/GhostKey" target="_blank" rel="noopener">GhostKey <span aria-hidden="true">↗</span></a><a href="https://github.com/jhaji2911/ouroboros" target="_blank" rel="noopener">Ouroboros <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </article>
+
+    <div class="logbook">
+      <h3 class="logbook-title">Logbook <span>Shorter trips</span></h3>
+      <ul>
+        <li><a href="https://github.com/jhaji2911/Still" target="_blank" rel="noopener">
+          <span class="lb-no">05</span><span class="lb-name">Still</span>
+          <span class="lb-desc">An availability engine for your phone. Reads sensors on-device, writes a human auto-reply, and has no network permission at all.</span>
+          <span class="lb-stack">Kotlin · Gemini Nano</span><span class="lb-go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://nexus-scm.streamlit.app/" target="_blank" rel="noopener">
+          <span class="lb-no">06</span><span class="lb-name">Nexus SCM <small>live</small></span>
+          <span class="lb-desc">Agentic decision support for consumer supply-chain risk: weather, market signals, scenarios and approvals in one desk.</span>
+          <span class="lb-stack">Python · Streamlit</span><span class="lb-go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/jhaji2911/brainbyte" target="_blank" rel="noopener">
+          <span class="lb-no">07</span><span class="lb-name">BrainByte</span>
+          <span class="lb-desc">A micro-learning feed whose curation agent learns from every save, skip and second of dwell. An antidote to brain rot.</span>
+          <span class="lb-stack">React Native · FastAPI</span><span class="lb-go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/jhaji2911/SideStream" target="_blank" rel="noopener">
+          <span class="lb-no">08</span><span class="lb-name">SideStream</span>
+          <span class="lb-desc">Watch YouTube, Netflix or Prime in sync with a friend. Peer-to-peer WebRTC, with a Telegram chat as the handshake.</span>
+          <span class="lb-stack">Chrome MV3 · WebRTC</span><span class="lb-go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/jhaji2911/AI-resume-analyzer" target="_blank" rel="noopener">
+          <span class="lb-no">09</span><span class="lb-name">Resume Analyzer</span>
+          <span class="lb-desc">NLP over resumes on local LLMs and LangChain, so hiring teams curate less and talk to people more.</span>
+          <span class="lb-stack">Node · LangChain</span><span class="lb-go" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/jhaji2911/vs-code-mentions" target="_blank" rel="noopener">
+          <span class="lb-no">10</span><span class="lb-name">VS Code Mentions</span>
+          <span class="lb-desc">@-mention a teammate right where the code is, the moment you think they should know.</span>
+          <span class="lb-stack">TypeScript</span><span class="lb-go" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ INSTRUMENTS ============ -->
+  <section class="instruments" id="instruments">
+    <header class="sec-head">
+      <span class="sec-no">C3</span>
+      <h2>Instruments <em>&amp; legend</em></h2>
+      <p>What I survey with. Read it like the key in the corner of a map.</p>
+    </header>
+
+    <div class="legend">
+      <div class="lg-group">
+        <h3><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M0 6 C15 0, 25 12, 40 6 S 55 2, 60 6" class="sym-index"/></svg>Languages <span>index contours</span></h3>
+        <ul><li>Rust</li><li>TypeScript</li><li>Python</li><li>Go</li><li>Kotlin</li><li>JavaScript</li><li>C</li></ul>
+      </div>
+      <div class="lg-group">
+        <h3><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M0 6 L60 6" class="sym-trail"/></svg>Interfaces <span>footpaths</span></h3>
+        <ul><li>React</li><li>React Native</li><li>Svelte</li><li>Vue</li><li>three.js · WebGPU</li><li>Tauri</li></ul>
+      </div>
+      <div class="lg-group">
+        <h3><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M0 6 L60 6" class="sym-rail"/><path d="M5 2 V10 M15 2 V10 M25 2 V10 M35 2 V10 M45 2 V10 M55 2 V10" class="sym-rail-t"/></svg>Systems &amp; data <span>railways</span></h3>
+        <ul><li>Node.js</li><li>FastAPI</li><li>eBPF</li><li>WebRTC</li><li>SQLite · Postgres</li><li>Kafka · Redis</li></ul>
+      </div>
+      <div class="lg-group">
+        <h3><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M8 11 L14 2 L20 11 Z M30 11 L36 2 L42 11 Z" class="sym-peak"/></svg>Applied AI <span>summits</span></h3>
+        <ul><li>Local LLMs · Ollama</li><li>Agents &amp; tool use</li><li>MCP</li><li>Retrieval</li><li>On-device models</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BASE CAMP ============ -->
+  <section class="basecamp" id="basecamp">
+    <header class="sec-head">
+      <span class="sec-no">D4</span>
+      <h2>Base camp</h2>
+    </header>
+
+    <div class="camp">
+      <div class="camp-main">
+        <p class="camp-big">Let's plot <em>something</em> together.</p>
+        <p class="camp-sub">Hiring, collaborating, or just want to argue about Node versus Rust? My inbox is the fastest trail.</p>
+        <button class="email" type="button" data-email="jhanishant2000@gmail.com">
+          <span class="email-addr">jhanishant2000@gmail.com</span>
+          <span class="email-act">Copy</span>
+        </button>
+        <ul class="socials">
+          <li><a href="https://github.com/jhaji2911" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/nishant-jha-29112000/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://x.com/nonishantjha/" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://stackoverflow.com/users/14529843/nishant-jha" target="_blank" rel="noopener">Stack Overflow</a></li>
+          <li><a href="https://www.youtube.com/channel/UCrEfVEpnuhHJWDC2_54jDNg" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+
+      <aside class="margin-notes" aria-label="Margin notes">
+        <p class="mn-title">Margin notes</p>
+        <p class="mn">Solo rides through the Western Ghats. The road in section A1 is not entirely a metaphor.</p>
+        <p class="mn">Chasing progressive overload at the gym.</p>
+        <p class="mn">Reading about space, time and entanglement for fun.</p>
+        <p class="mn">Still advocating the great Node.js to Rust migration.</p>
+      </aside>
+    </div>
+
+    <div class="stamp" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <defs><path id="stamp-c" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+        <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="58"/>
+        <text><textPath href="#stamp-c">SURVEYED BY HAND · NO FRAMEWORKS · WESTERN GHATS ·</textPath></text>
+        <text x="100" y="96" text-anchor="middle" class="stamp-big">NJ</text>
+        <text x="100" y="118" text-anchor="middle" class="stamp-small">6+ YRS</text>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Nishant Jha</span>
+  <span>Hand-drawn in vanilla JS. Last surveyed December 2026.</span>
+  <a href="#top">Back to the summit ↑</a>
+</footer>
+
+<div class="hud" aria-hidden="true">
+  <span class="hud-k">ODO</span><span class="hud-v" id="hud-km">0000 km</span>
+  <span class="hud-k">YEAR</span><span class="hud-v" id="hud-yr">2018</span>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="main.js" defer></script>
+</body>
+</html>

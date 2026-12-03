@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nishant Jha · Field Survey</title>
-<meta name="description" content="Nishant Jha, Senior Analyst at Kimberly-Clark. Six years of shipping software, from fintech and healthcare to local-first AI, multiverses in Rust and towns of AI residents.">
+<meta name="description" content="Nishant Jha builds agentic developer tools at Kimberly-Clark in Bengaluru. Six years of shipping software, told as a motorcycle ride from Mumbai to Bengaluru and off the map.">
 <meta property="og:title" content="Nishant Jha · Field Survey">
-<meta property="og:description" content="Six years of shipping software, drawn as a topographic survey. Ride the route, open the expeditions.">
+<meta property="og:description" content="Six years of shipping software, told as a ride from Mumbai to Bengaluru and off the map.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://jhaji2911.github.io/">
 <meta name="theme-color" content="#EEE8DA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D110F" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -20,7 +21,7 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#route">Skip to content</a>
+<a class="skip" href="#ride-head">Skip to content</a>
 
 <header class="bar">
   <a class="mark" href="#top" aria-label="Back to top">
@@ -28,10 +29,11 @@
     <span>Nishant Jha</span>
   </a>
   <nav aria-label="Sections">
-    <a href="#route"><i>A1</i>Route</a>
+    <a href="#ride-head"><i>A1</i>The ride</a>
     <a href="#expeditions"><i>B2</i>Expeditions</a>
     <a href="#instruments"><i>C3</i>Instruments</a>
-    <a href="#basecamp"><i>D4</i>Base camp</a>
+    <a href="#resume"><i>D4</i>Résumé</a>
+    <a href="#basecamp"><i>E5</i>Base camp</a>
   </nav>
   <button class="theme" type="button" aria-label="Switch between day and night survey">
     <span class="theme-day">Day survey</span><span class="theme-night">Night survey</span>
@@ -48,12 +50,12 @@
     <p class="sheet-id" aria-hidden="true">Sheet 01 of 06 <b>·</b> Western Ghats <b>·</b> Contour interval: one idea</p>
 
     <div class="hero-content">
-      <p class="kicker"><span class="dot"></span>Senior Analyst at Kimberly-Clark<span class="yrs"> <b>·</b> 6+ years shipping</span></p>
+      <p class="kicker"><span class="dot"></span>Agentic dev tools at Kimberly-Clark<span class="yrs"> <b>·</b> 6+ years shipping</span></p>
       <h1>Nishant<br><em>Jha</em></h1>
-      <p class="lede">I map messy systems and build roads through them. Fintech, healthcare, IoT and e-learning by day for six years. After hours, things that think for themselves: towns of AI residents, multiverses in Rust, meshes of local models.</p>
+      <p class="lede">I build agents that help engineers ship, at Kimberly-Clark in Bengaluru. Before that: health apps, fintech, IoT telemetry and enterprise platforms out of Pune. After hours I ride the Western Ghats and build things that think for themselves.</p>
       <div class="cta">
-        <a class="btn btn-solid" href="#route">Ride the route <span aria-hidden="true">↓</span></a>
-        <a class="btn" href="#expeditions">Open the expeditions</a>
+        <a class="btn btn-solid" href="#ride-head">Start the ride <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="resume.html">Résumé</a>
       </div>
     </div>
 
@@ -90,72 +92,99 @@
     <p class="motto-note">The only loop I trust. Everything below went round it at least twice.</p>
   </section>
 
-  <!-- ============ ROUTE ============ -->
-  <section class="route" id="route">
-    <header class="sec-head">
-      <span class="sec-no">A1</span>
-      <h2>The route <em>so far</em></h2>
-      <p>Five waypoints, 2018 to now. Scroll and the rider follows.</p>
-    </header>
+  <!-- ============ THE RIDE ============ -->
+  <header class="sec-head ride-intro" id="ride-head">
+    <span class="sec-no">A1</span>
+    <h2>The ride <em>so far</em></h2>
+    <p>Mumbai to Bengaluru, and then off the map. Scroll to ride. The faster you scroll, the faster I go.</p>
+  </header>
 
-    <div class="road" id="road">
-      <svg class="road-svg" aria-hidden="true">
-        <path class="road-bed"/>
-        <path class="road-ink"/>
-        <g class="rider"><circle r="11" class="rider-halo"/><circle r="5" class="rider-core"/><path d="M0 -15 L4 -9 L-4 -9 Z" class="rider-nose"/></g>
-      </svg>
+  <section class="ride" id="ride" aria-label="Career journey, told as a motorcycle ride">
+    <div class="ride-stage">
+      <canvas id="ride-canvas" aria-hidden="true"></canvas>
 
-      <ol class="stops">
-        <li class="stop">
-          <span class="wp" aria-hidden="true"></span>
-          <article class="stop-card">
-            <p class="stop-meta"><span>WP-01</span><span>2018 to 2021</span><span>Mumbai</span></p>
-            <h3>Trailhead</h3>
-            <p class="role">BSc Information Technology · Pillai College</p>
-            <p>Graduated with an 8.90 CGPA. Served as Tech Secretary of the Student Council in 2021. C, data structures, embedded systems, and too many side projects.</p>
-          </article>
-        </li>
-        <li class="stop">
-          <span class="wp" aria-hidden="true"></span>
-          <article class="stop-card">
-            <p class="stop-meta"><span>WP-02</span><span>2020</span><span>Remote</span></p>
-            <h3>First switchback</h3>
-            <p class="role">Open source, nights and weekends</p>
-            <p>Started shipping in public: a Covid-19 tracker PWA, real-time facial landmarks in TensorFlow.js, a MERN-G social app. Learned that shipping beats polishing.</p>
-            <ul class="tags"><li>React</li><li>Node</li><li>TensorFlow.js</li></ul>
-          </article>
-        </li>
-        <li class="stop">
-          <span class="wp" aria-hidden="true"></span>
-          <article class="stop-card">
-            <p class="stop-meta"><span>WP-03</span><span>2021 to 2024</span><span>Pune</span></p>
-            <h3>Bluebenz Digitization</h3>
-            <p class="role">Full Stack Developer</p>
-            <p>Four years, four industries. A data platform for Logitech's IoT ecosystem built to visualise large volumes with aggressive caching. A loan app for ARTHFC with end-to-end encryption and a fully type-safe API layer. A multi-instance LMS for Bentley Systems. A resume analyzer on local LLMs before that was cool.</p>
-            <ul class="tags"><li>Vue</li><li>React Native</li><li>Next.js</li><li>Node</li><li>LangChain</li></ul>
-          </article>
-        </li>
-        <li class="stop">
-          <span class="wp" aria-hidden="true"></span>
-          <article class="stop-card">
-            <p class="stop-meta"><span>WP-04</span><span>2025</span><span>Pune</span></p>
-            <h3>Avegen Health</h3>
-            <p class="role">Senior Software Engineer</p>
-            <p>Led the HealthMachine platform across React, Node and Rails. Kept a hybrid React Native app fast with native modules in Kotlin and Swift. Brought AI-driven development workflows to the team and held the line on code quality through review and mentoring.</p>
-            <ul class="tags"><li>React Native</li><li>Kotlin</li><li>Swift</li><li>Rust</li></ul>
-          </article>
-        </li>
-        <li class="stop stop-now">
-          <span class="wp" aria-hidden="true"></span>
-          <article class="stop-card">
-            <p class="stop-meta"><span>WP-05</span><span>Now</span><span class="live">You are here</span></p>
-            <h3>Kimberly-Clark</h3>
-            <p class="role">Senior Analyst</p>
-            <p>Where engineering meets the business of a global consumer-goods company. Off the clock, the same instinct built Nexus SCM, an agentic decision desk for supply-chain risk.</p>
-            <ul class="tags"><li>Analytics</li><li>Supply chain</li><li>Agentic tooling</li></ul>
-          </article>
-        </li>
-      </ol>
+      <div class="chapters">
+        <article class="chapter" data-ch="0">
+          <p class="ch-meta"><span>KM 0</span><span>Mumbai</span><span>2020</span></p>
+          <h3>Ignition</h3>
+          <p class="ch-role">Side projects, after dark</p>
+          <p>It started with late-night builds: a Covid-19 tracker PWA, real-time face landmarks in TensorFlow.js, a MERN-GraphQL social app, and a vada pav builder, because Mumbai had to be represented. Shipping in public taught me more than any syllabus.</p>
+          <ul class="tags"><li>React</li><li>Node</li><li>TensorFlow.js</li><li>GraphQL</li></ul>
+        </article>
+
+        <article class="chapter" data-ch="1">
+          <p class="ch-meta"><span>KM 150</span><span>Pune</span><span>2021 to 2024</span></p>
+          <h3>Into the Ghats</h3>
+          <p class="ch-role">Full Stack Developer · Bluebenz Digitization</p>
+          <p>Four years as a forward-deployed engineer for clients across the world. Telemetry dashboards with Logitech's stakeholders, an enterprise LMS as Bentley Systems' offshore team, an encrypted lending app for ARTHFC, and a resume analyzer on local LLMs. Watch the signboards.</p>
+          <p class="ch-award"><span aria-hidden="true">★</span> Employee of the Year 2022 <span aria-hidden="true">★</span> Team Player of the Year 2023</p>
+        </article>
+
+        <article class="chapter" data-ch="2">
+          <p class="ch-meta"><span>Pune</span><span>Jan 2025 to Apr 2026</span></p>
+          <h3>City miles</h3>
+          <p class="ch-role">Senior Software Engineer · Avegen Health</p>
+          <p>Healthcare at a clinical pace. I led the HealthMachine platform: React on the web, React Native on phones with Kotlin and Swift bridges, and Ruby on Rails underneath. I also brought Claude and Gemini into the team's build loop for scaffolding, tests and refactors.</p>
+          <ul class="tags"><li>React Native</li><li>React</li><li>Ruby on Rails</li><li>Kotlin · Swift</li></ul>
+        </article>
+
+        <article class="chapter" data-ch="3">
+          <p class="ch-meta"><span>NH48</span><span>Pune → Bengaluru</span><span>Spring 2026</span></p>
+          <h3>South on NH48</h3>
+          <p class="ch-role">840 km and one big decision</p>
+          <p>I packed up Pune for a new job in Bengaluru. The bike stayed behind, and I keep going back for it. The Ghats aren't going anywhere.</p>
+        </article>
+
+        <article class="chapter" data-ch="4">
+          <p class="ch-meta"><span>KM 990</span><span>Bengaluru</span><span>May 2026 to now</span></p>
+          <h3>Agents, at work</h3>
+          <p class="ch-role">Senior Analyst, Agentic Application Development · Kenvue, now Kimberly-Clark</p>
+          <p>I'm building an agentic software-development platform for our engineering teams. Its name stays under the tarp. It runs specialist agents that consult and debate, a self-healing knowledge graph of the codebase, and sandboxed runtimes that run and verify what the agents write. It adds about 25% delivery velocity on top of GitHub Copilot.</p>
+          <ul class="tags"><li>Mastra</li><li>LangGraph</li><li>MCP</li><li>Neo4j</li><li>Azure AKS</li></ul>
+        </article>
+
+        <article class="chapter" data-ch="5">
+          <p class="ch-meta"><span>KM ∞</span><span>Off the map</span><span>After hours</span></p>
+          <h3>Night riding</h3>
+          <p class="ch-role">Physics is the itch</p>
+          <p>When the work laptop closes, the other one opens: universes that grow their own life, a town of AI residents, a mesh of local models, keys an agent can never leak. Look up. Those constellations are real repos.</p>
+          <a class="ch-cta" href="#expeditions">Open the expeditions ↓</a>
+        </article>
+      </div>
+
+      <div class="gauge" aria-hidden="true">
+        <div class="g-speedo">
+          <svg viewBox="0 0 120 88"><g class="g-ticks"></g><path class="g-arc" d="M18.4 84 A 48 48 0 1 1 101.6 84"/><line id="g-needle" x1="60" y1="60" x2="60" y2="20"/><circle cx="60" cy="60" r="3.5" class="g-pin"/></svg>
+          <p class="g-read"><b id="g-speed">0</b><span>km/h</span></p>
+        </div>
+        <dl class="g-stats">
+          <div><dt>Date</dt><dd id="g-date">2020</dd></div>
+          <div><dt>Place</dt><dd id="g-place">Mumbai</dd></div>
+          <div><dt>Trip</dt><dd id="g-trip">0 km</dd></div>
+        </dl>
+        <svg class="g-map" viewBox="-4 -4 108 108">
+          <path class="gm-coast" d="M6 0 L9 21 L14.5 37 L23.6 57 L34.5 78.6 L41.8 94 L44 104"/>
+          <text x="6" y="70" class="gm-sea">ARABIAN SEA</text>
+          <path id="gm-leg1" class="gm-route" d="M6.9 6.1 L24.7 14"/>
+          <path id="gm-leg2" class="gm-route" d="M24.7 14 L27.3 26 L31.6 40 L36.4 52.1 L47.6 59.1 L62.2 72 L83.6 88 L92.5 93.3"/>
+          <circle cx="6.9" cy="6.1" r="2" class="gm-city"/><text x="12" y="4" class="gm-label">Mumbai</text>
+          <circle cx="24.7" cy="14" r="2" class="gm-city"/><text x="28" y="14" class="gm-label">Pune</text>
+          <circle cx="92.5" cy="93.3" r="2" class="gm-city"/><text x="88" y="101" class="gm-label" text-anchor="end">Bengaluru</text>
+          <circle id="gm-dot" cx="6.9" cy="6.1" r="3.6"/>
+        </svg>
+      </div>
+
+      <nav class="strip" aria-label="Jump to a chapter of the ride">
+        <div class="strip-fill"></div>
+        <button type="button" data-go="0"><span>Mumbai</span></button>
+        <button type="button" data-go="1"><span>Ghats</span></button>
+        <button type="button" data-go="2"><span>Pune</span></button>
+        <button type="button" data-go="3"><span>NH48</span></button>
+        <button type="button" data-go="4"><span>Bengaluru</span></button>
+        <button type="button" data-go="5"><span>Off map</span></button>
+      </nav>
+
+      <p class="ride-hint" aria-hidden="true">Scroll to ride ↓</p>
     </div>
   </section>
 
@@ -248,7 +277,7 @@
           <span class="lb-stack">Kotlin · Gemini Nano</span><span class="lb-go" aria-hidden="true">↗</span></a></li>
         <li><a href="https://nexus-scm.streamlit.app/" target="_blank" rel="noopener">
           <span class="lb-no">06</span><span class="lb-name">Nexus SCM <small>live</small></span>
-          <span class="lb-desc">Agentic decision support for consumer supply-chain risk: weather, market signals, scenarios and approvals in one desk.</span>
+          <span class="lb-desc">A weekend build: agentic decision support for consumer supply-chain risk, with weather, market signals, scenarios and approvals in one desk.</span>
           <span class="lb-stack">Python · Streamlit</span><span class="lb-go" aria-hidden="true">↗</span></a></li>
         <li><a href="https://github.com/jhaji2911/brainbyte" target="_blank" rel="noopener">
           <span class="lb-no">07</span><span class="lb-name">BrainByte</span>
@@ -280,28 +309,58 @@
 
     <div class="legend">
       <div class="lg-group">
+        <h3><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M8 11 L14 2 L20 11 Z M30 11 L36 2 L42 11 Z" class="sym-peak"/></svg>Agentic AI <span>summits</span></h3>
+        <ul><li>Mastra · LangGraph · LangChain</li><li>Multi-agent orchestration</li><li>MCP &amp; tool calling</li><li>RAG · vector DBs · Neo4j</li><li>Generative UI</li><li>Local LLMs · Ollama</li></ul>
+      </div>
+      <div class="lg-group">
         <h3><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M0 6 C15 0, 25 12, 40 6 S 55 2, 60 6" class="sym-index"/></svg>Languages <span>index contours</span></h3>
-        <ul><li>Rust</li><li>TypeScript</li><li>Python</li><li>Go</li><li>Kotlin</li><li>JavaScript</li><li>C</li></ul>
+        <ul><li>TypeScript</li><li>JavaScript</li><li>Rust</li><li>Go</li><li>Python</li><li>C# · Ruby · Kotlin</li></ul>
       </div>
       <div class="lg-group">
         <h3><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M0 6 L60 6" class="sym-trail"/></svg>Interfaces <span>footpaths</span></h3>
-        <ul><li>React</li><li>React Native</li><li>Svelte</li><li>Vue</li><li>three.js · WebGPU</li><li>Tauri</li></ul>
+        <ul><li>React · Next.js</li><li>React Native</li><li>Vue · Nuxt</li><li>Svelte</li><li>three.js · WebGPU</li><li>Tauri</li></ul>
       </div>
       <div class="lg-group">
-        <h3><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M0 6 L60 6" class="sym-rail"/><path d="M5 2 V10 M15 2 V10 M25 2 V10 M35 2 V10 M45 2 V10 M55 2 V10" class="sym-rail-t"/></svg>Systems &amp; data <span>railways</span></h3>
-        <ul><li>Node.js</li><li>FastAPI</li><li>eBPF</li><li>WebRTC</li><li>SQLite · Postgres</li><li>Kafka · Redis</li></ul>
-      </div>
-      <div class="lg-group">
-        <h3><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M8 11 L14 2 L20 11 Z M30 11 L36 2 L42 11 Z" class="sym-peak"/></svg>Applied AI <span>summits</span></h3>
-        <ul><li>Local LLMs · Ollama</li><li>Agents &amp; tool use</li><li>MCP</li><li>Retrieval</li><li>On-device models</li></ul>
+        <h3><svg viewBox="0 0 60 12" aria-hidden="true"><path d="M0 6 L60 6" class="sym-rail"/><path d="M5 2 V10 M15 2 V10 M25 2 V10 M35 2 V10 M45 2 V10 M55 2 V10" class="sym-rail-t"/></svg>Systems &amp; cloud <span>railways</span></h3>
+        <ul><li>Node · NestJS · Hono</li><li>Ruby on Rails · .NET Core</li><li>Azure · AKS · Docker</li><li>Databricks</li><li>eBPF · WebRTC</li><li>Postgres · Redis</li></ul>
       </div>
     </div>
+  </section>
+
+  <!-- ============ RESUME ============ -->
+  <section class="resume-sec" id="resume">
+    <header class="sec-head">
+      <span class="sec-no">D4</span>
+      <h2>Résumé <em>in three lenses</em></h2>
+      <p>One career, framed for the role you're hiring for. Open it live and switch lenses, or take a PDF.</p>
+    </header>
+    <div class="lenses">
+      <a class="lens" href="resume.html?lens=agentic">
+        <span class="lens-no">01</span>
+        <span class="lens-name">Agentic AI <em>Engineer</em></span>
+        <span class="lens-desc">Multi-agent systems, durable coding agents, RAG and MCP, forward-deployed delivery.</span>
+        <span class="lens-go">Open <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="lens" href="resume.html?lens=fullstack">
+        <span class="lens-no">02</span>
+        <span class="lens-name">Full-Stack <em>Engineer</em></span>
+        <span class="lens-desc">React, React Native and Node across healthcare, fintech, IoT and e-learning.</span>
+        <span class="lens-go">Open <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="lens" href="resume.html?lens=systems">
+        <span class="lens-no">03</span>
+        <span class="lens-name">AI Systems &amp; <em>Backend</em></span>
+        <span class="lens-desc">Agent runtimes, sandboxed execution, knowledge graphs, and security tooling in Rust and Go.</span>
+        <span class="lens-go">Open <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+    <p class="pdfs">PDFs: <a href="resume-agentic.pdf" download>Agentic AI</a> <a href="resume-fullstack.pdf" download>Full-stack</a> <a href="resume-systems.pdf" download>Systems &amp; backend</a></p>
   </section>
 
   <!-- ============ BASE CAMP ============ -->
   <section class="basecamp" id="basecamp">
     <header class="sec-head">
-      <span class="sec-no">D4</span>
+      <span class="sec-no">E5</span>
       <h2>Base camp</h2>
     </header>
 
@@ -324,10 +383,10 @@
 
       <aside class="margin-notes" aria-label="Margin notes">
         <p class="mn-title">Margin notes</p>
-        <p class="mn">Solo rides through the Western Ghats. The road in section A1 is not entirely a metaphor.</p>
+        <p class="mn">I live in Bengaluru, the bike lives in Pune, and NH48 knows us both.</p>
+        <p class="mn">Physics for fun: space, time, entanglement, and why anything self-organises at all.</p>
         <p class="mn">Chasing progressive overload at the gym.</p>
-        <p class="mn">Reading about space, time and entanglement for fun.</p>
-        <p class="mn">Still advocating the great Node.js to Rust migration.</p>
+        <p class="mn">Part-time MCA at Manipal University, finishing in 2028.</p>
       </aside>
     </div>
 
@@ -348,11 +407,6 @@
   <span>Hand-drawn in vanilla JS. Last surveyed December 2026.</span>
   <a href="#top">Back to the summit ↑</a>
 </footer>
-
-<div class="hud" aria-hidden="true">
-  <span class="hud-k">ODO</span><span class="hud-v" id="hud-km">0000 km</span>
-  <span class="hud-k">YEAR</span><span class="hud-v" id="hud-yr">2018</span>
-</div>
 
 <div class="toast" role="status" aria-live="polite"></div>
 

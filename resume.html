@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé · Nishant Jha</title>
+<meta name="description" content="Nishant Jha's résumé in three lenses: Agentic AI, Full-stack, and AI Systems & Backend. Switch lenses or download a PDF.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>
+  try { var t = localStorage.getItem('survey-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  :root {
+    --paper: #eee8da; --sheet: #fbf9f3; --ink: #1c1b17; --ink-2: #45423a; --muted: #7a7566;
+    --rule: rgba(28, 27, 23, 0.14); --route: #c9411b; --line: rgba(28, 27, 23, 0.12);
+    --serif: "Instrument Serif", Georgia, serif; --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #0d110f; color-scheme: dark; } }
+  :root[data-theme="dark"] { --paper: #0d110f; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--route); outline-offset: 3px; }
+
+  .tools {
+    position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+    padding: 12px 16px; justify-content: center;
+    background: color-mix(in srgb, var(--paper) 85%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    font: 500 12px var(--mono); letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .tools a, .tools button { font: inherit; letter-spacing: inherit; text-transform: inherit; }
+  .back { text-decoration: none; color: var(--muted); }
+  :root[data-theme="dark"] .back { color: #a8a395; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .back { color: #a8a395; } }
+  .back:hover { color: var(--route); }
+  .seg { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid #1c1b17; border-radius: 999px; background: var(--sheet); padding: 3px; }
+  .seg button { position: relative; z-index: 1; border: 0; background: none; color: #1c1b17; padding: 8px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: color 0.3s; }
+  .seg button[aria-pressed="true"] { color: var(--sheet); }
+  .seg .knob { position: absolute; top: 3px; bottom: 3px; left: 3px; border-radius: 999px; background: #1c1b17; transition: transform 0.4s cubic-bezier(.6, 0, .2, 1), width 0.4s; }
+  .act { display: inline-flex; gap: 8px; }
+  .act a, .act button { border: 1px solid var(--route); background: var(--route); color: #fff; border-radius: 999px; padding: 9px 14px; text-decoration: none; cursor: pointer; }
+  .act button { background: var(--sheet); color: #1c1b17; border-color: #1c1b17; }
+  .act a:hover { background: #1c1b17; border-color: #1c1b17; }
+  .act button:hover { border-color: var(--route); color: var(--route); }
+
+  .sheet {
+    position: relative; width: min(860px, calc(100% - 32px)); margin: 18px auto 64px; padding: 54px 60px 56px;
+    background: var(--sheet); color: var(--ink); border-radius: 4px; overflow: hidden;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 18px 50px -20px rgba(28,27,23,0.35);
+    transition: opacity 0.25s ease;
+  }
+  .sheet.swap { opacity: 0.15; }
+  .sheet::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: var(--route); }
+  .topo { position: absolute; right: -40px; top: -30px; width: 300px; height: 220px; opacity: 0.55; pointer-events: none; }
+  .topo path { fill: none; stroke: var(--line); stroke-width: 1; }
+  .topo path:nth-child(4n+1) { stroke: rgba(28,27,23,0.22); }
+
+  header.top { margin-bottom: 26px; }
+  h1 { margin: 0; font: 400 58px/0.95 var(--serif); letter-spacing: -0.02em; }
+  h1 em { color: var(--route); }
+  .headline { margin: 10px 0 4px; font: 600 16px/1.35 var(--sans); }
+  .subline { margin: 0 0 14px; font: 500 11.5px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .contact { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font: 500 12px var(--mono); color: var(--ink-2); }
+  .contact a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .contact a:hover { color: var(--route); }
+
+  section { display: grid; grid-template-columns: 118px 1fr; gap: 0 22px; padding: 16px 0 6px; border-top: 1px solid var(--rule); }
+  section > h2 { margin: 2px 0 0; font: 500 11px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--route); }
+  .summary { margin: 0 0 10px; font-size: 15px; color: var(--ink-2); text-wrap: pretty; }
+
+  .skills { display: grid; gap: 6px; margin: 0 0 10px; }
+  .skills p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
+  .skills b { color: var(--ink); font-weight: 600; }
+
+  .job { margin: 0 0 14px; break-inside: avoid-page; }
+  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; align-items: baseline; }
+  .job h3 { margin: 0; font: 600 15px var(--sans); }
+  .job h3 span { font-weight: 400; color: var(--ink-2); }
+  .when { font: 500 11.5px var(--mono); color: var(--muted); white-space: nowrap; }
+  .stack { margin: 2px 0 6px; font: 400 12px var(--mono); color: var(--muted); }
+  .job ul { margin: 0; padding: 0 0 0 16px; }
+  .job li { margin: 0 0 4px; font-size: 13.5px; color: var(--ink-2); text-wrap: pretty; }
+  .job li::marker { color: var(--route); }
+  .job li b { color: var(--ink); font-weight: 600; }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; margin: 0 0 10px; }
+  .proj h3 { margin: 0; font: 600 13.5px var(--sans); }
+  .proj h3 a { text-decoration: none; }
+  .proj h3 a:hover { color: var(--route); }
+  .proj h3 span { font: 400 11px var(--mono); color: var(--muted); margin-left: 6px; }
+  .proj p { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+
+  .rows p { margin: 0 0 6px; font-size: 13.5px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 16px; }
+  .rows b { color: var(--ink); font-weight: 600; }
+
+  .foot-note { margin: 18px 0 0; font: 400 11px var(--mono); color: var(--muted); text-align: right; }
+
+  @media (max-width: 680px) {
+    .sheet { padding: 36px 20px 40px; }
+    h1 { font-size: 44px; }
+    section { grid-template-columns: 1fr; }
+    section > h2 { margin-bottom: 8px; }
+    .projects { grid-template-columns: 1fr; }
+    .topo { opacity: 0.3; }
+    .seg button { padding: 8px 10px; }
+  }
+
+  @page { size: A4; margin: 12mm 13mm 12mm; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .sheet { width: auto; margin: 0; padding: 0; box-shadow: none; border-radius: 0; background: #fff; overflow: visible; }
+    .sheet::before { display: none; }
+    .topo { right: -20px; top: -20px; width: 240px; }
+    h1 { font-size: 44px; }
+    section { padding: 10px 0 2px; grid-template-columns: 104px 1fr; }
+    .summary { font-size: 13px; }
+    .skills p, .job li, .rows p { font-size: 12px; }
+    .job li { margin-bottom: 2px; }
+    .job { margin-bottom: 10px; }
+    .proj p { font-size: 11.5px; }
+    .foot-note { display: none; }
+    a { text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a class="back" href="./">← Back to the survey</a>
+  <div class="seg" role="group" aria-label="Résumé lens">
+    <span class="knob" aria-hidden="true"></span>
+    <button type="button" data-lens="agentic" aria-pressed="true">Agentic AI</button>
+    <button type="button" data-lens="fullstack" aria-pressed="false">Full-stack</button>
+    <button type="button" data-lens="systems" aria-pressed="false">Systems</button>
+  </div>
+  <div class="act">
+    <a id="pdf" href="resume-agentic.pdf" download>Download PDF</a>
+    <button type="button" id="print">Print</button>
+  </div>
+</div>
+
+<article class="sheet" id="sheet" aria-live="polite"></article>
+
+<script>
+(() => {
+  const L = { a: 'agentic', f: 'fullstack', s: 'systems' };
+  const DATA = {
+    lenses: {
+      agentic: {
+        headline: 'Senior Agentic AI Engineer',
+        sub: 'Forward-deployed · Multi-agent systems · Full-stack GenAI',
+        summary: 'Agentic AI engineer with 5+ years of professional experience and 6+ years shipping software. I build multi-agent systems that make engineering teams faster. Right now that is an agentic software-development platform at Kenvue (now Kimberly-Clark) that adds 25% delivery velocity on top of GitHub Copilot. I work forward-deployed by habit: I start with the stakeholders, not the stack, and take ambiguous problems to production.',
+        skills: ['ai', 'int', 'lang', 'fe', 'cloud']
+      },
+      fullstack: {
+        headline: 'Senior Full-Stack Engineer',
+        sub: 'React · React Native · Node · Rails · .NET · AI-assisted delivery',
+        summary: 'Full-stack engineer with 5+ years across healthcare, fintech, IoT and e-learning. I build React and React Native front ends on Node, Rails and .NET backends, and now the agentic tooling that speeds up how teams ship. I own products end to end, from requirement discovery with clients to native bridges and production support.',
+        skills: ['fe', 'lang', 'cloud', 'ai', 'int']
+      },
+      systems: {
+        headline: 'AI Systems & Backend Engineer',
+        sub: 'Agent runtimes · Enterprise backends · Security tooling in Rust & Go',
+        summary: 'Backend and AI-systems engineer with 5+ years of professional experience. I build the runtimes agents run on: sandboxed execution on Kubernetes, knowledge graphs of large codebases, and durable long-running workflows. In open source I write agent security tooling in Rust and Go. Before that I delivered enterprise backends for healthcare, fintech and IoT clients.',
+        skills: ['lang', 'cloud', 'ai', 'int', 'fe']
+      }
+    },
+    skills: {
+      ai: ['Agentic AI', 'Mastra, LangGraph, LangChain, multi-agent orchestration, durable coding agents, MCP and tool calling, RAG, vector databases, Neo4j knowledge graphs, Generative UI (Figma to code), context engineering, local LLMs, Claude, Gemini, GitHub Copilot'],
+      int: ['Platforms & integrations', 'Databricks, Figma API, GitHub API and Actions, Azure AI Search, human-in-the-loop workflows, server-sent event streaming'],
+      lang: ['Languages & backend', 'TypeScript, JavaScript, Node.js (NestJS, Fastify, Hono, MoleculerJS), GraphQL, REST, C# (.NET Core), Ruby on Rails, Rust (systems, eBPF), Go, Python'],
+      fe: ['Frontend & mobile', 'React, Next.js, Vue, Nuxt, React Native with Kotlin and Swift bridges, Redux, Zustand, Pinia, Svelte, three.js'],
+      cloud: ['Cloud & delivery', 'Microsoft Azure (AKS, Azure OpenAI, Azure DevOps, Power Apps), Docker, Kubernetes, CI/CD, Prometheus, Grafana, Agile']
+    },
+    jobs: [
+      {
+        org: 'Kenvue, now Kimberly-Clark', role: 'Senior Analyst, Agentic Application Development', where: 'Bengaluru', when: 'May 2026 – Present',
+        stack: 'Mastra · LangGraph · LangChain · Hono · Next.js · Neo4j · Azure AKS · MCP · Databricks · Figma',
+        bullets: [
+          ['afs', '<b>+25% velocity on top of Copilot.</b> Drove requirement discovery with engineering leadership from scratch, then shipped agentic developer workflows that raised delivery velocity by 25% over the GitHub Copilot baseline.'],
+          ['as', '<b>Multi-agent platform.</b> Architected an agentic software-development platform on Mastra, LangGraph and LangChain, with specialist agents for one-to-one project consultations and multi-agent roundtable reviews.'],
+          ['as', '<b>Self-healing knowledgebase.</b> Synced codebase metadata into Neo4j knowledge graphs of entities, dependencies and patterns. Scheduled agents distil team know-how into versioned knowledge artifacts, served to agents through RAG over vector databases.'],
+          ['sa', '<b>Sandboxed execution on AKS.</b> Built an isolated runtime on Azure Kubernetes Service with persistent volumes. It clones repositories, runs and validates agent-written code inside containers, and streams execution telemetry to developers live.'],
+          ['af', '<b>MCP and Generative UI.</b> Connected agents to Figma (design tokens into Generative UI) and Databricks notebooks over MCP, and to GitHub for pull requests, code indexing and CI checks.'],
+          ['a', '<b>Durable coding agents.</b> State persistence, human-in-the-loop checkpoints and self-healing retries keep long-running workflows accurate within strict enterprise model limits.'],
+          ['f', '<b>Developer portal.</b> Built the Next.js portal where agents stream their work and render interactive Generative UI components live.']
+        ]
+      },
+      {
+        org: 'Avegen Health', role: 'Senior Software Engineer', where: 'Pune', when: 'Jan 2025 – Apr 2026',
+        stack: 'React · React Native · Kotlin · Swift · Node.js · Ruby on Rails · Claude · Gemini',
+        bullets: [
+          ['afs', '<b>HealthMachine platform.</b> Led architecture and feature expansion of the flagship clinical platform across React, Node.js and Ruby on Rails.'],
+          ['fa', '<b>Hybrid mobile.</b> Architected a React Native app with custom Kotlin and Swift native bridges.'],
+          ['afs', '<b>AI-assisted delivery.</b> Brought Claude and Gemini into engineering pipelines for scaffolding, test generation and refactoring, shortening time to release.'],
+          ['fs', '<b>Engineering standards.</b> Mentored junior engineers and owned pull-request review standards.']
+        ]
+      },
+      {
+        org: 'Bluebenz Digitization', role: 'Full Stack Developer, forward-deployed client engineering', where: 'Pune', when: '2021 – 2024',
+        stack: 'Vue · Next.js · React · React Native · Node.js · MoleculerJS · .NET Core · LangChain',
+        bullets: [
+          ['afs', '<b>Logitech.</b> Worked directly with client stakeholders as a customer-facing engineer on high-volume telemetry visualisation and distributed caching layers (Vue, MoleculerJS, Node.js).'],
+          ['fs', '<b>Bentley Systems.</b> Offshore engineer on a resilient, multi-instance enterprise LMS for architectural software (Next.js, React), with applied R&D on AI/ML add-ons.'],
+          ['fsa', '<b>ARTHFC.</b> Built a secure lending app (React Native, .NET Core) with end-to-end encryption of financial data, a type-safe API layer and reusable client modules.'],
+          ['af', '<b>AI Resume Analyzer.</b> Built an NLP document pipeline on local LLMs and LangChain, from schema to API, at zero external API cost.']
+        ]
+      }
+    ],
+    projects: [
+      ['as', 'Pantheon Multiverse', 'Rust · Python', 'https://github.com/jhaji2911/pantheon-multiverse', 'Deterministic multiverse where self-replicators emerge from random matter and minds discover physical laws by experiment.'],
+      ['af', 'Pantheon', 'Python · three.js', 'https://github.com/jhaji2911/pantheon', 'A 3D town of AI residents with auditable minds: an evidence graph behind every decision.'],
+      ['sa', 'GhostKey', 'Go', 'https://github.com/jhaji2911/GhostKey', 'Secret-isolation proxy: agents hold placeholder tokens and the real keys are swapped in on the wire.'],
+      ['s', 'Ouroboros', 'Rust · eBPF', 'https://github.com/jhaji2911/ouroboros', 'Zero-knowledge credential injector using a cgroup eBPF egress hook.'],
+      ['asf', 'inferN', 'Rust · Tauri', '', 'A mesh of local LLMs across your devices, with SPAKE2 pairing and per-request privacy routing.'],
+      ['f', 'Still', 'Kotlin', 'https://github.com/jhaji2911/Still', 'On-device availability engine with Gemini Nano and no network permission.'],
+      ['f', 'BrainByte', 'React Native · FastAPI', 'https://github.com/jhaji2911/brainbyte', 'A micro-learning feed curated by an agent that learns from every swipe.']
+    ],
+    awards: [
+      ['Team Player of the Year & Best Customer Appreciation Award', 'Bluebenz · 2023'],
+      ['Employee of the Year & Onsite Client Appreciation Award', 'Bluebenz · 2022']
+    ],
+    education: [['Master of Computer Applications (MCA), Manipal University Jaipur', 'Part-time · expected 2028']]
+  };
+
+  const sheet = document.getElementById('sheet');
+  const buttons = [...document.querySelectorAll('.seg button')];
+  const knob = document.querySelector('.seg .knob');
+  const pdf = document.getElementById('pdf');
+  const has = (tags, lens) => [...tags].some(t => L[t] === lens);
+
+  const topo = (() => {
+    let d = '';
+    for (let i = 0; i < 12; i++) {
+      const rx = 30 + i * 14, ry = 18 + i * 9;
+      d += `<path d="M ${200 - rx} ${90} a ${rx} ${ry} ${-8 + i} 1 0 ${rx * 2} 0 a ${rx} ${ry} ${-8 + i} 1 0 ${-rx * 2} 0"/>`;
+    }
+    return `<svg class="topo" viewBox="0 0 400 260" aria-hidden="true">${d}</svg>`;
+  })();
+
+  function render(lens) {
+    const l = DATA.lenses[lens];
+    const jobs = DATA.jobs.map(j => `
+      <div class="job">
+        <div class="job-head"><h3>${j.org} <span>· ${j.role}</span></h3><span class="when">${j.where} · ${j.when}</span></div>
+        <p class="stack">${j.stack}</p>
+        <ul>${j.bullets.filter(b => has(b[0], lens)).map(b => `<li>${b[1]}</li>`).join('')}</ul>
+      </div>`).join('');
+    const projects = DATA.projects.filter(p => has(p[0], lens)).sort((a, b) => (L[b[0][0]] === lens) - (L[a[0][0]] === lens)).slice(0, 6)
+      .map(([, n, st, url, d]) => `<div class="proj"><h3>${url ? `<a href="${url}">${n}</a>` : n}<span>${st}</span></h3><p>${d}</p></div>`).join('');
+    sheet.innerHTML = `
+      ${topo}
+      <header class="top">
+        <h1>Nishant <em>Jha</em></h1>
+        <p class="headline">${l.headline}</p>
+        <p class="subline">${l.sub}</p>
+        <ul class="contact">
+          <li>Bengaluru &amp; Pune, India</li>
+          <li><a href="mailto:jhanishant2000@gmail.com">jhanishant2000@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/nishant-jha-29112000/">linkedin.com/in/nishant-jha-29112000</a></li>
+          <li><a href="https://github.com/jhaji2911">github.com/jhaji2911</a></li>
+          <li><a href="https://jhaji2911.github.io/">jhaji2911.github.io</a></li>
+        </ul>
+      </header>
+      <section><h2>Summary</h2><p class="summary">${l.summary}</p></section>
+      <section><h2>Skills</h2><div class="skills">${l.skills.map(k => `<p><b>${DATA.skills[k][0]}:</b> ${DATA.skills[k][1]}</p>`).join('')}</div></section>
+      <section><h2>Experience</h2><div>${jobs}</div></section>
+      <section><h2>Open source</h2><div class="projects">${projects}</div></section>
+      <section><h2>Recognition</h2><div class="rows">${DATA.awards.map(([a, w]) => `<p><b>${a}</b><span>${w}</span></p>`).join('')}</div></section>
+      <section><h2>Education</h2><div class="rows">${DATA.education.map(([a, w]) => `<p><b>${a}</b><span>${w}</span></p>`).join('')}</div></section>
+      <p class="foot-note">Live version: jhaji2911.github.io/resume.html</p>`;
+    document.title = `Nishant Jha · ${l.headline}`;
+  }
+
+  function setLens(lens, animate) {
+    if (!DATA.lenses[lens]) lens = 'agentic';
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lens === lens)));
+    const on = buttons.find(b => b.dataset.lens === lens);
+    knob.style.width = on.offsetWidth + 'px';
+    knob.style.transform = `translateX(${on.offsetLeft - 3}px)`;
+    pdf.href = `resume-${lens}.pdf`;
+    pdf.setAttribute('download', `Nishant-Jha-${lens}.pdf`);
+    const url = new URL(location.href); url.searchParams.set('lens', lens); history.replaceState(null, '', url);
+    if (!animate) return render(lens);
+    sheet.classList.add('swap');
+    setTimeout(() => { render(lens); sheet.classList.remove('swap'); }, 180);
+  }
+
+  buttons.forEach(b => b.addEventListener('click', () => setLens(b.dataset.lens, true)));
+  document.getElementById('print').addEventListener('click', () => print());
+  const start = new URLSearchParams(location.search).get('lens');
+  setLens(start, false);
+  document.fonts && document.fonts.ready.then(() => setLens(new URLSearchParams(location.search).get('lens'), false));
+})();
+</script>
+</body>
+</html>

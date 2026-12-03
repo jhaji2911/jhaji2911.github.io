@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Résumé · Nishant Jha</title>
-<meta name="description" content="Nishant Jha's résumé in three lenses: Agentic AI, Full-stack, and AI Systems & Backend. Switch lenses or download a PDF.">
+<title>Nishant Jha · Résumé</title>
+<meta name="description" content="Résumé of Nishant Jha, Senior Software Engineer focused on agentic AI.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,10 +37,6 @@
   :root[data-theme="dark"] .back { color: #a8a395; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .back { color: #a8a395; } }
   .back:hover { color: var(--route); }
-  .seg { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid #1c1b17; border-radius: 999px; background: var(--sheet); padding: 3px; }
-  .seg button { position: relative; z-index: 1; border: 0; background: none; color: #1c1b17; padding: 8px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: color 0.3s; }
-  .seg button[aria-pressed="true"] { color: var(--sheet); }
-  .seg .knob { position: absolute; top: 3px; bottom: 3px; left: 3px; border-radius: 999px; background: #1c1b17; transition: transform 0.4s cubic-bezier(.6, 0, .2, 1), width 0.4s; }
   .act { display: inline-flex; gap: 8px; }
   .act a, .act button { border: 1px solid var(--route); background: var(--route); color: #fff; border-radius: 999px; padding: 9px 14px; text-decoration: none; cursor: pointer; }
   .act button { background: var(--sheet); color: #1c1b17; border-color: #1c1b17; }
@@ -106,7 +102,6 @@
     section > h2 { margin-bottom: 8px; }
     .projects { grid-template-columns: 1fr; }
     .topo { opacity: 0.3; }
-    .seg button { padding: 8px 10px; }
   }
 
   @page { size: A4; margin: 12mm 13mm 12mm; }
@@ -131,14 +126,8 @@
 <body>
 <div class="tools">
   <a class="back" href="./">← Back to the survey</a>
-  <div class="seg" role="group" aria-label="Résumé lens">
-    <span class="knob" aria-hidden="true"></span>
-    <button type="button" data-lens="agentic" aria-pressed="true">Agentic AI</button>
-    <button type="button" data-lens="fullstack" aria-pressed="false">Full-stack</button>
-    <button type="button" data-lens="systems" aria-pressed="false">Systems</button>
-  </div>
   <div class="act">
-    <a id="pdf" href="resume-agentic.pdf" download>Download PDF</a>
+    <a href="Nishant-Jha-Resume.pdf" download>Download PDF</a>
     <button type="button" id="print">Print</button>
   </div>
 </div>
@@ -147,28 +136,11 @@
 
 <script>
 (() => {
-  const L = { a: 'agentic', f: 'fullstack', s: 'systems' };
   const DATA = {
-    lenses: {
-      agentic: {
-        headline: 'Senior Agentic AI Engineer',
-        sub: 'Forward-deployed · Multi-agent systems · Full-stack GenAI',
-        summary: 'Agentic AI engineer with 5+ years of professional experience and 6+ years shipping software. I build multi-agent systems that make engineering teams faster. Right now that is an agentic software-development platform at Kenvue (now Kimberly-Clark) that adds 25% delivery velocity on top of GitHub Copilot. I work forward-deployed by habit: I start with the stakeholders, not the stack, and take ambiguous problems to production.',
-        skills: ['ai', 'int', 'lang', 'fe', 'cloud']
-      },
-      fullstack: {
-        headline: 'Senior Full-Stack Engineer',
-        sub: 'React · React Native · Node · Rails · .NET · AI-assisted delivery',
-        summary: 'Full-stack engineer with 5+ years across healthcare, fintech, IoT and e-learning. I build React and React Native front ends on Node, Rails and .NET backends, and now the agentic tooling that speeds up how teams ship. I own products end to end, from requirement discovery with clients to native bridges and production support.',
-        skills: ['fe', 'lang', 'cloud', 'ai', 'int']
-      },
-      systems: {
-        headline: 'AI Systems & Backend Engineer',
-        sub: 'Agent runtimes · Enterprise backends · Security tooling in Rust & Go',
-        summary: 'Backend and AI-systems engineer with 5+ years of professional experience. I build the runtimes agents run on: sandboxed execution on Kubernetes, knowledge graphs of large codebases, and durable long-running workflows. In open source I write agent security tooling in Rust and Go. Before that I delivered enterprise backends for healthcare, fintech and IoT clients.',
-        skills: ['lang', 'cloud', 'ai', 'int', 'fe']
-      }
-    },
+    headline: 'Senior Software Engineer · Agentic AI',
+    sub: 'Multi-agent systems · Full-stack web & mobile · Agent runtimes',
+    summary: 'Software engineer with 5+ years of professional experience and 6+ years shipping software across healthcare, fintech, IoT and enterprise platforms. At Kenvue (now Kimberly-Clark) I build an agentic software-development platform that adds 25% delivery velocity on top of GitHub Copilot, with multi-agent orchestration, knowledge graphs of the codebase and sandboxed execution. I work forward-deployed: I start from the stakeholders\' problem and own the solution end to end, from React and React Native front ends to Node, Rails and .NET backends.',
+    skillOrder: ['ai', 'lang', 'fe', 'cloud', 'int'],
     skills: {
       ai: ['Agentic AI', 'Mastra, LangGraph, LangChain, multi-agent orchestration, durable coding agents, MCP and tool calling, RAG, vector databases, Neo4j knowledge graphs, Generative UI (Figma to code), context engineering, local LLMs, Claude, Gemini, GitHub Copilot'],
       int: ['Platforms & integrations', 'Databricks, Figma API, GitHub API and Actions, Azure AI Search, human-in-the-loop workflows, server-sent event streaming'],
@@ -186,8 +158,7 @@
           ['as', '<b>Self-healing knowledgebase.</b> Synced codebase metadata into Neo4j knowledge graphs of entities, dependencies and patterns. Scheduled agents distil team know-how into versioned knowledge artifacts, served to agents through RAG over vector databases.'],
           ['sa', '<b>Sandboxed execution on AKS.</b> Built an isolated runtime on Azure Kubernetes Service with persistent volumes. It clones repositories, runs and validates agent-written code inside containers, and streams execution telemetry to developers live.'],
           ['af', '<b>MCP and Generative UI.</b> Connected agents to Figma (design tokens into Generative UI) and Databricks notebooks over MCP, and to GitHub for pull requests, code indexing and CI checks.'],
-          ['a', '<b>Durable coding agents.</b> State persistence, human-in-the-loop checkpoints and self-healing retries keep long-running workflows accurate within strict enterprise model limits.'],
-          ['f', '<b>Developer portal.</b> Built the Next.js portal where agents stream their work and render interactive Generative UI components live.']
+          ['a', '<b>Durable coding agents.</b> State persistence, human-in-the-loop checkpoints and self-healing retries keep long-running workflows accurate within strict enterprise model limits.']
         ]
       },
       {
@@ -228,11 +199,6 @@
   };
 
   const sheet = document.getElementById('sheet');
-  const buttons = [...document.querySelectorAll('.seg button')];
-  const knob = document.querySelector('.seg .knob');
-  const pdf = document.getElementById('pdf');
-  const has = (tags, lens) => [...tags].some(t => L[t] === lens);
-
   const topo = (() => {
     let d = '';
     for (let i = 0; i < 12; i++) {
@@ -241,60 +207,36 @@
     }
     return `<svg class="topo" viewBox="0 0 400 260" aria-hidden="true">${d}</svg>`;
   })();
-
-  function render(lens) {
-    const l = DATA.lenses[lens];
-    const jobs = DATA.jobs.map(j => `
-      <div class="job">
-        <div class="job-head"><h3>${j.org} <span>· ${j.role}</span></h3><span class="when">${j.where} · ${j.when}</span></div>
-        <p class="stack">${j.stack}</p>
-        <ul>${j.bullets.filter(b => has(b[0], lens)).map(b => `<li>${b[1]}</li>`).join('')}</ul>
-      </div>`).join('');
-    const projects = DATA.projects.filter(p => has(p[0], lens)).sort((a, b) => (L[b[0][0]] === lens) - (L[a[0][0]] === lens)).slice(0, 6)
-      .map(([, n, st, url, d]) => `<div class="proj"><h3>${url ? `<a href="${url}">${n}</a>` : n}<span>${st}</span></h3><p>${d}</p></div>`).join('');
-    sheet.innerHTML = `
-      ${topo}
-      <header class="top">
-        <h1>Nishant <em>Jha</em></h1>
-        <p class="headline">${l.headline}</p>
-        <p class="subline">${l.sub}</p>
-        <ul class="contact">
-          <li>Bengaluru &amp; Pune, India</li>
-          <li><a href="mailto:jhanishant2000@gmail.com">jhanishant2000@gmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/nishant-jha-29112000/">linkedin.com/in/nishant-jha-29112000</a></li>
-          <li><a href="https://github.com/jhaji2911">github.com/jhaji2911</a></li>
-          <li><a href="https://jhaji2911.github.io/">jhaji2911.github.io</a></li>
-        </ul>
-      </header>
-      <section><h2>Summary</h2><p class="summary">${l.summary}</p></section>
-      <section><h2>Skills</h2><div class="skills">${l.skills.map(k => `<p><b>${DATA.skills[k][0]}:</b> ${DATA.skills[k][1]}</p>`).join('')}</div></section>
-      <section><h2>Experience</h2><div>${jobs}</div></section>
-      <section><h2>Open source</h2><div class="projects">${projects}</div></section>
-      <section><h2>Recognition</h2><div class="rows">${DATA.awards.map(([a, w]) => `<p><b>${a}</b><span>${w}</span></p>`).join('')}</div></section>
-      <section><h2>Education</h2><div class="rows">${DATA.education.map(([a, w]) => `<p><b>${a}</b><span>${w}</span></p>`).join('')}</div></section>
-      <p class="foot-note">Live version: jhaji2911.github.io/resume.html</p>`;
-    document.title = `Nishant Jha · ${l.headline}`;
-  }
-
-  function setLens(lens, animate) {
-    if (!DATA.lenses[lens]) lens = 'agentic';
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lens === lens)));
-    const on = buttons.find(b => b.dataset.lens === lens);
-    knob.style.width = on.offsetWidth + 'px';
-    knob.style.transform = `translateX(${on.offsetLeft - 3}px)`;
-    pdf.href = `resume-${lens}.pdf`;
-    pdf.setAttribute('download', `Nishant-Jha-${lens}.pdf`);
-    const url = new URL(location.href); url.searchParams.set('lens', lens); history.replaceState(null, '', url);
-    if (!animate) return render(lens);
-    sheet.classList.add('swap');
-    setTimeout(() => { render(lens); sheet.classList.remove('swap'); }, 180);
-  }
-
-  buttons.forEach(b => b.addEventListener('click', () => setLens(b.dataset.lens, true)));
+  const order = ['Pantheon Multiverse', 'Pantheon', 'GhostKey', 'Ouroboros', 'inferN', 'Still'];
+  const jobs = DATA.jobs.map(j => `
+    <div class="job">
+      <div class="job-head"><h3>${j.org} <span>· ${j.role}</span></h3><span class="when">${j.where} · ${j.when}</span></div>
+      <p class="stack">${j.stack}</p>
+      <ul>${j.bullets.map(b => `<li>${b[1]}</li>`).join('')}</ul>
+    </div>`).join('');
+  const projects = order.map(n => DATA.projects.find(p => p[1] === n))
+    .map(([, n, st, url, d]) => `<div class="proj"><h3>${url ? `<a href="${url}">${n}</a>` : n}<span>${st}</span></h3><p>${d}</p></div>`).join('');
+  sheet.innerHTML = `
+    ${topo}
+    <header class="top">
+      <h1>Nishant <em>Jha</em></h1>
+      <p class="headline">${DATA.headline}</p>
+      <p class="subline">${DATA.sub}</p>
+      <ul class="contact">
+        <li>Bengaluru &amp; Pune, India</li>
+        <li><a href="mailto:jhanishant2000@gmail.com">jhanishant2000@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/nishant-jha-29112000/">linkedin.com/in/nishant-jha-29112000</a></li>
+        <li><a href="https://github.com/jhaji2911">github.com/jhaji2911</a></li>
+        <li><a href="https://jhaji2911.github.io/">jhaji2911.github.io</a></li>
+      </ul>
+    </header>
+    <section><h2>Summary</h2><p class="summary">${DATA.summary}</p></section>
+    <section><h2>Skills</h2><div class="skills">${DATA.skillOrder.map(k => `<p><b>${DATA.skills[k][0]}:</b> ${DATA.skills[k][1]}</p>`).join('')}</div></section>
+    <section><h2>Experience</h2><div>${jobs}</div></section>
+    <section><h2>Open source</h2><div class="projects">${projects}</div></section>
+    <section><h2>Recognition</h2><div class="rows">${DATA.awards.map(([a, w]) => `<p><b>${a}</b><span>${w}</span></p>`).join('')}</div></section>
+    <section><h2>Education</h2><div class="rows">${DATA.education.map(([a, w]) => `<p><b>${a}</b><span>${w}</span></p>`).join('')}</div></section>`;
   document.getElementById('print').addEventListener('click', () => print());
-  const start = new URLSearchParams(location.search).get('lens');
-  setLens(start, false);
-  document.fonts && document.fonts.ready.then(() => setLens(new URLSearchParams(location.search).get('lens'), false));
 })();
 </script>
 </body>

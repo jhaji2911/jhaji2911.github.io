@@ -3,9 +3,9 @@
 Nishant Jha's portfolio, drawn as a living topographic survey. Live at **https://jhaji2911.github.io/**
 
 - **Hero:** contour lines computed live with marching squares over 3D Perlin noise. Move the cursor to raise the terrain.
-- **The ride (A1):** the career as a scroll-driven motorcycle ride, Mumbai → the Western Ghats → Pune → NH48 → Bengaluru → off the map. The landscape, signboards, day/night cycle and the speedometer are all drawn in canvas. The bike has spring-damper suspension, and your scroll speed is its speed.
+- **The ride (A1):** the career as a scroll-driven motorcycle ride from Mumbai through the Western Ghats and Pune to Bengaluru. The rider walks out of the garage and mounts the bike, then at the end dismounts and waves. The rider is a jointed figure posed with two-bone IK, and the bike has spring-damper suspension. Your scroll speed is the bike's speed.
 - **Expeditions (B2):** live canvas plates for the featured projects, plus a logbook of shorter ones.
-- **Résumé (D4):** `resume.html` renders one data source through three lenses (Agentic AI, Full-stack, Systems). `resume-*.pdf` are printed from it.
+- **Résumé (D4):** `resume.html`, with `Nishant-Jha-Resume.pdf` printed from it.
 
 No framework, no build step, no dependencies. Day and night themes, and `prefers-reduced-motion` is respected.
 
@@ -13,5 +13,5 @@ No framework, no build step, no dependencies. Day and night themes, and `prefers
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-To regenerate the PDFs after editing `resume.html`, print each lens to A4 from Chrome (`resume.html?lens=agentic`, `fullstack`, `systems`).
+After editing `resume.html`, regenerate the PDF by printing it to A4 from Chrome and saving it as `Nishant-Jha-Resume.pdf`.
 The previous SvelteKit site is preserved at the `v1-svelte` tag.

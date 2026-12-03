@@ -236,9 +236,9 @@
   const revealer = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -10% 0px' });
-  $$('.exp, .logbook li, .lg-group, .lens, .camp-main, .margin-notes, .sec-head:not(.ride-intro)').forEach((el, i) => {
+  $$('.exp, .logbook li, .lg-group, .cv, .camp-main, .margin-notes, .sec-head:not(.ride-intro)').forEach((el, i) => {
     el.classList.add('reveal');
-    if (el.matches('.logbook li, .lg-group, .lens')) el.style.transitionDelay = (i % 6) * 60 + 'ms';
+    if (el.matches('.logbook li, .lg-group')) el.style.transitionDelay = (i % 6) * 60 + 'ms';
     revealer.observe(el);
   });
 
@@ -260,7 +260,7 @@
   }
   $('.email').addEventListener('click', async e => {
     const addr = e.currentTarget.dataset.email;
-    try { await navigator.clipboard.writeText(addr); say('Copied. See you at base camp.'); }
+    try { await navigator.clipboard.writeText(addr); say('Email copied'); }
     catch (err) { location.href = 'mailto:' + addr; }
   });
 
@@ -592,7 +592,7 @@
 
   const makers = { multiverse, town, mesh, ghost };
   $$('canvas[data-plate]').forEach(c => plate(c, makers[c.dataset.plate]));
-  /* ---------- the ride: a scroll-driven side-scroller, Mumbai to off the map ---------- */
+  /* ---------- the ride: a scroll-driven side-scroller, Mumbai to Bengaluru ---------- */
 
   (() => {
     const sec = $('#ride');
@@ -604,7 +604,7 @@
     const gNeedle = $('#g-needle'), gmDot = $('#gm-dot'), leg1 = $('#gm-leg1'), leg2 = $('#gm-leg2');
 
     const WORLD = 15000;
-    const CH = [0, 0.15, 0.47, 0.61, 0.73, 0.87, 1];
+    const CH = [0, 0.15, 0.47, 0.61, 0.73, 1]; // Mumbai, Ghats, Pune, the drive south, Bengaluru
     const X = f => f * WORLD;
     const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
     const hash = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -615,18 +615,18 @@
       for (let i = 1; i < pts.length; i++) if (f <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], (f - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]));
       return pts[pts.length - 1][1];
     };
-    const NIGHT = [[0, 0.78], [0.05, 0.6], [0.13, 0.04], [0.56, 0], [0.64, 0.22], [0.71, 0.58], [0.76, 0.82], [0.87, 0.86], [0.93, 1], [1, 1]];
-    const DATES = [[0, 2020.5], [0.15, 2021.37], [0.47, 2024.99], [0.61, 2026.25], [0.73, 2026.37], [0.87, 2026.92], [1, 2026.92]];
+    const NIGHT = [[0, 0.78], [0.05, 0.6], [0.13, 0.04], [0.56, 0], [0.64, 0.22], [0.71, 0.58], [0.76, 0.82], [0.9, 0.9], [1, 0.9]];
+    const DATES = [[0, 2020.5], [0.15, 2021.37], [0.47, 2024.99], [0.61, 2026.25], [0.73, 2026.37], [0.9, 2026.92], [1, 2026.92]];
     const MONTHS = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
     const SIGN_GREEN = '#1d5a43', SIGN_YELLOW = '#e6b417', SIGN_WHITE = '#f6f3ea', WARM = '#ffc865';
 
-    // which landscape we're in: home coast, ghats, city, highway, garden city, open sky
+    // which landscape we're in: home coast, ghats, city, highway, garden city
     const BLEND = 460;
     function env(x) {
       const w = [];
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 5; i++) {
         const a = X(CH[i]), b = X(CH[i + 1]);
-        w.push((i === 0 ? 1 : smooth(a - BLEND, a + BLEND, x)) - (i === 5 ? 0 : smooth(b - BLEND, b + BLEND, x)));
+        w.push((i === 0 ? 1 : smooth(a - BLEND, a + BLEND, x)) - (i === 4 ? 0 : smooth(b - BLEND, b + BLEND, x)));
       }
       return w;
     }
@@ -637,18 +637,17 @@
       const a = n1(lx * 0.0024, seed), b = n1(lx * 0.0008, seed + 7);
       const ghats = 0.18 + 0.82 * terrace(clamp(0.5 + b * 1.6 + a * 0.35, 0, 0.999));
       return w[0] * (0.05 + 0.05 * a) + w[1] * ghats + w[2] * (0.2 + 0.14 * b) +
-        w[3] * (0.3 + 0.24 * b + 0.06 * a) + w[4] * (0.15 + 0.1 * b) + w[5] * (0.03 + 0.02 * a);
+        w[3] * (0.3 + 0.24 * b + 0.06 * a) + w[4] * (0.15 + 0.1 * b);
     }
     const bump = x => 1.6 * Math.sin(x * 0.011) + 1.1 * Math.sin(x * 0.037 + 1.3) + 1.4 * n1(x * 0.02, 9);
 
     // ---- roadside objects, in journey order ----
     const objs = [];
     const add = (f, type, d = {}) => objs.push({ x: X(f), type, ...d });
-    add(-0.004, 'garage');
+    add(-0.012, 'garage');
     add(0.035, 'stake', { t: 'COVID-19 TRACKER', s: 'PWA · 2020' });
     add(0.065, 'stake', { t: 'FACE LANDMARKS', s: 'TensorFlow.js' });
     add(0.095, 'stake', { t: 'MERN-G SOCIAL', s: 'React · GraphQL' });
-    add(0.125, 'stake', { t: 'VADA PAV BUILDER', s: 'priorities' });
     add(0.152, 'city', { t: 'PUNE', s: 'पुणे' });
     add(0.195, 'board', { t: 'LOGITECH', l1: 'Telemetry dashboards and', l2: 'distributed caching', s: 'VUE · MOLECULER · NODE' });
     add(0.243, 'trophy', { t: '2022', s: 'EMPLOYEE OF THE YEAR' });
@@ -665,16 +664,17 @@
     add(0.768, 'board', { t: 'KIMBERLY-CLARK', l1: 'formerly Kenvue', l2: 'Agentic App Development', s: 'SENIOR ANALYST' });
     add(0.805, 'wraps');
     add(0.845, 'board', { t: '+25% VELOCITY', l1: 'on top of', l2: 'GitHub Copilot', s: 'MASTRA · LANGGRAPH · MCP' });
-    add(0.878, 'roadend');
 
     const CONST = [
-      { n: 'PANTHEON', fx: 0.42, fy: 0.2 }, { n: 'MULTIVERSE', fx: 0.66, fy: 0.08 },
-      { n: 'INFERN', fx: 0.7, fy: 0.34 }, { n: 'GHOSTKEY', fx: 0.5, fy: 0.42 },
-      { n: 'OUROBOROS', fx: 0.62, fy: 0.5 }, { n: 'STILL', fx: 0.4, fy: 0.5 }, { n: 'BRAINBYTE', fx: 0.73, fy: 0.16 }
-    ].map((c, i) => ({ ...c, at: X(0.885 + i * 0.014), pts: Array.from({ length: 4 + (i % 3) }, (_, j) => [(hash(i * 9 + j) - 0.5) * 120, (hash(i * 7 + j + 0.5) - 0.5) * 60]) }));
+      { n: 'PANTHEON', fx: 0.42, fy: 0.17 }, { n: 'MULTIVERSE', fx: 0.6, fy: 0.11 },
+      { n: 'INFERN', fx: 0.68, fy: 0.36 }, { n: 'GHOSTKEY', fx: 0.49, fy: 0.36 },
+      { n: 'OUROBOROS', fx: 0.63, fy: 0.52 }, { n: 'STILL', fx: 0.4, fy: 0.5 }, { n: 'BRAINBYTE', fx: 0.71, fy: 0.21 }
+    ].map((c, i) => ({ ...c, at: 0.904 + i * 0.011, pts: Array.from({ length: 4 + (i % 3) }, (_, j) => [(hash(i * 9 + j) - 0.5) * 120, (hash(i * 7 + j + 0.5) - 0.5) * 60]) }));
 
     let W = 0, H = 0, dpr = 1, u = 1, bs = 1, gy = 0, bx = 0, stars = [];
-    let target = 0, dist = 0, speed = 0, wheelA = 0, last = 0, running = false, visible = false, puffT = 0;
+    const WF_STOP = 0.9; // the ride ends here, in Bengaluru
+    const wfOf = p => p < P_MOUNT ? 0 : p < P_STOP ? (p - P_MOUNT) / (P_STOP - P_MOUNT) * WF_STOP : WF_STOP;
+    let pT = 0, pS = 0, dist = 0, speed = 0, wheelA = 0, last = 0, running = false, puffT = 0;
     const body = { y: 0, vy: 0, a: 0, va: 0, init: false };
     const puffs = [];
     let C = {}; // per-frame colours
@@ -709,9 +709,10 @@
 
     // ---- physics: critically-ish damped follow of the scroll, spring-damper suspension ----
     function physics(dt) {
+      pS = reduced ? pT : pS + (pT - pS) * (1 - Math.exp(-dt / 260));
+      if (Math.abs(pT - pS) * WORLD < 1.5) pS = pT;
       const prev = dist;
-      dist = reduced ? target : dist + (target - dist) * (1 - Math.exp(-dt / 260));
-      if (Math.abs(target - dist) < 1.5) dist = target;
+      dist = wfOf(pS) * WORLD;
       const v = (dist - prev) / dt * 1000;
       const accel = (v - speed) / dt;
       speed = lerp(speed, v, 1 - Math.exp(-dt / 140));
@@ -773,7 +774,7 @@
 
     function drawConstellations(now) {
       CONST.forEach((c, i) => {
-        const a = smooth(c.at - 150, c.at + 250, dist);
+        const a = smooth(c.at - 0.004, c.at + 0.012, pS);
         if (a <= 0) return;
         const cx = W * c.fx, cy = gy * c.fy * 1.4;
         ctx.strokeStyle = C.L((0.35 * a).toFixed(3)); ctx.lineWidth = 1;
@@ -880,7 +881,7 @@
         ctx.fillStyle = C.n > 0.2 ? 'rgba(140,200,255,0.8)' : C.L(0.5);
         ctx.beginPath(); ctx.moveTo(dx + 18 * u, b - 18 * u); ctx.lineTo(dx + 22 * u, b - 30 * u); ctx.lineTo(dx + 34 * u, b - 30 * u); ctx.lineTo(dx + 32 * u, b - 18 * u); ctx.fill();
         ctx.font = font(9 * u, 500); ctx.fillStyle = C.L(0.75);
-        ctx.fillText('THE GARAGE · MUMBAI', dx, b - dh - 8 * u);
+        ctx.fillText('MUMBAI · 2020', dx, b - dh - 8 * u);
       },
       stake(o, sx) {
         const h = 50 * u;
@@ -1016,17 +1017,6 @@
         ctx.fillStyle = SIGN_WHITE; ctx.font = font(8 * u, 600); ctx.fillText('UNDER WRAPS', sx - 30 * u, b - 23 * u);
         orbs.filter(p => p.front).forEach(orb);
       },
-      roadend(o, sx) {
-        const w = 112 * u, h = 34 * u, top = G() - 58 * u - h;
-        posts(sx, w * 0.3, 58 * u);
-        ctx.save(); rr(sx - w / 2, top, w, h, 3 * u); ctx.clip();
-        ctx.fillStyle = SIGN_YELLOW; ctx.fillRect(sx - w / 2, top, w, h);
-        ctx.fillStyle = '#1c1b17';
-        for (let i = -4; i < 12; i++) { ctx.beginPath(); const x0 = sx - w / 2 + i * 16 * u; ctx.moveTo(x0, top + h); ctx.lineTo(x0 + 8 * u, top + h); ctx.lineTo(x0 + 8 * u + h, top); ctx.lineTo(x0 + h, top); ctx.fill(); }
-        ctx.restore();
-        ctx.fillStyle = C.L(0.9); ctx.font = font(11 * u, 600); ctx.fillText('ROAD ENDS', sx - 34 * u, top - 10 * u);
-        ctx.fillStyle = C.route; ctx.font = font(10 * u, 500); ctx.fillText('KEEP GOING →', sx - 38 * u, G() + 46 * u);
-      },
       lamp(o, sx) {
         const b = G(), h = 118 * u;
         ctx.strokeStyle = C.L(0.7); ctx.lineWidth = 1.6 * u;
@@ -1088,7 +1078,101 @@
       }
     }
 
-    // ---- the bike ----
+    // ---- the bike, and a jointed rider (two-bone IK for knees and elbows) ----
+    const THIGH = 38, SHIN = 38, UPPER = 21, FORE = 19;
+    const ease = t => t * t * (3 - 2 * t);
+    const lerp2 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
+    function ik(a, b, l1, l2, dir) {
+      const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.max(1e-3, Math.hypot(dx, dy));
+      const dd = Math.min(d, l1 + l2 - 0.01), ux = dx / d, uy = dy / d;
+      const x = (l1 * l1 - l2 * l2 + dd * dd) / (2 * dd), h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
+      return [a[0] + ux * x - dir * uy * h, a[1] + uy * x + dir * ux * h];
+    }
+    // poses live in the bike's frame: rear axle at the origin, ground at y = +21
+    function seated(q) {
+      const lean = (40 + 12 * q) * Math.PI / 180, hip = [20, -46];
+      const sh = [hip[0] + Math.sin(lean) * 36, hip[1] - Math.cos(lean) * 36];
+      return { hip, sh, head: [sh[0] + Math.sin(lean * 0.6) * 14, sh[1] - Math.cos(lean * 0.6) * 14], fN: [36, -14], fF: [38, -13], hN: [68, -66], hF: [70, -67] };
+    }
+    function standing(x, phase, walking) {
+      const s = walking ? Math.sin(phase) : 0, c = Math.cos(phase);
+      const hip = [x, -53 - (walking ? Math.abs(Math.sin(phase)) * 2 : 0)];
+      const sh = [x + 3, hip[1] - 36];
+      return {
+        hip, sh, head: [x + 5, sh[1] - 14],
+        fN: [x + s * 13, 21 - (walking ? Math.max(0, c) * 7 : 0)], fF: [x - s * 13, 21 - (walking ? Math.max(0, -c) * 7 : 0)],
+        hN: [x + 1 - s * 11, sh[1] + 35], hF: [x + 1 + s * 11, sh[1] + 35]
+      };
+    }
+    function mounting(t) { // 0 = standing beside the seat, 1 = riding
+      const A = standing(14, 0, false), B = seated(0), e = ease(t), P = {};
+      for (const k in A) P[k] = lerp2(A[k], B[k], e);
+      P.hip[1] -= Math.sin(Math.PI * t) * 9;
+      const k = smooth(0.15, 0.85, t), c = [-26, -92]; // the far leg swings over the tail
+      P.fF = [0, 1].map(i => (1 - k) * (1 - k) * A.fF[i] + 2 * (1 - k) * k * c[i] + k * k * B.fF[i]);
+      return P;
+    }
+    const P_WALK = 0.03, P_MOUNT = 0.048, P_STOP = 0.9, P_DISMOUNT = 0.928, P_STEP = 0.952, P_TURN = 0.964;
+    function riderState() {
+      const p = pS, x0 = Math.max(-150, (-bx + 30 * u) / bs); // from the garage door, or the screen edge
+      const walk = (a, b, t) => { const x = lerp(a, b, ease(t)); return standing(x, (x - a) / 13, t > 0.002 && t < 0.998); };
+      if (p < P_WALK) return { side: walk(x0, 14, p / P_WALK), parked: true };
+      if (p < P_MOUNT) { const t = (p - P_WALK) / (P_MOUNT - P_WALK); return { side: mounting(t), parked: t < 0.6, engine: t > 0.75 }; }
+      if (p < P_STOP) return { side: seated(clamp(Math.abs(speed) / 1600, 0, 1)), engine: true };
+      if (p < P_DISMOUNT) { const t = 1 - (p - P_STOP) / (P_DISMOUNT - P_STOP); return { side: mounting(t), parked: t < 0.6, engine: t > 0.75 }; }
+      if (p < P_STEP) return { side: walk(14, 150, (p - P_STOP - (P_DISMOUNT - P_STOP)) / (P_STEP - P_DISMOUNT)), parked: true };
+      if (p < P_TURN) {
+        const t = (p - P_STEP) / (P_TURN - P_STEP);
+        return t < 0.5 ? { side: standing(150, 0, false), squash: 1 - 2 * t, parked: true } : { front: 150, squash: 2 * t - 1, parked: true };
+      }
+      return { front: 150, squash: 1, parked: true, wave: true };
+    }
+
+    function poly(...pts) { ctx.beginPath(); ctx.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) ctx.lineTo(...pts[i]); ctx.stroke(); }
+    function drawSide(P, layer, now) {
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      if (layer === 'back') {
+        ctx.strokeStyle = C.T(0.62);
+        ctx.lineWidth = 8.5; poly(P.hip, ik(P.hip, P.fF, THIGH, SHIN, -1), P.fF);
+        ctx.lineWidth = 5; poly(P.fF, [P.fF[0] + 7, P.fF[1]]);
+        ctx.lineWidth = 5.5; poly(P.sh, ik(P.sh, P.hF, UPPER, FORE, 1), P.hF);
+        return;
+      }
+      const INK = C.L(1);
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 9; poly(P.hip, ik(P.hip, P.fN, THIGH, SHIN, -1), P.fN);
+      ctx.lineWidth = 5; poly(P.fN, [P.fN[0] + 7, P.fN[1]]);
+      const tx = P.sh[0] - P.hip[0], ty = P.sh[1] - P.hip[1], tl = Math.hypot(tx, ty), bkx = ty / tl, bky = -tx / tl;
+      ctx.lineWidth = 13; poly(P.hip, P.sh);
+      ctx.lineWidth = 10; poly([P.hip[0] + tx * 0.3 + bkx * 8, P.hip[1] + ty * 0.3 + bky * 8], [P.hip[0] + tx * 0.78 + bkx * 8, P.hip[1] + ty * 0.78 + bky * 8]);
+      ctx.lineWidth = 6; poly(P.sh, ik(P.sh, P.hN, UPPER, FORE, 1), P.hN);
+      const [hx, hy] = P.head;
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(hx, hy, 9.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = C.route; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(hx, hy, 9.5, Math.PI * 1.05, Math.PI * 1.75); ctx.stroke();
+      ctx.strokeStyle = C.BG; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(hx + 2, hy + 1, 6, -0.6, 0.5); ctx.stroke();
+      const q = clamp(Math.abs(speed) / 1600, 0, 1), fl = Math.sin(now * 0.02) * (1.5 + q * 3);
+      ctx.strokeStyle = C.route; ctx.lineWidth = 2.4; ctx.beginPath();
+      ctx.moveTo(P.sh[0] + bkx * 2, P.sh[1] + 2);
+      ctx.quadraticCurveTo(P.sh[0] + bkx * (12 + q * 6), P.sh[1] + 4 + fl, P.sh[0] + bkx * (18 + q * 14), P.sh[1] + 12 - q * 8 - fl);
+      ctx.stroke();
+    }
+    function drawFront(X, now, wave) {
+      const INK = C.L(1);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.fillStyle = INK;
+      ctx.lineWidth = 9; poly([X - 6, -54], [X - 8, 18]); poly([X + 6, -54], [X + 8, 18]);
+      ctx.lineWidth = 5; poly([X - 8, 19], [X - 13, 20]); poly([X + 8, 19], [X + 13, 20]);
+      rr(X - 13, -93, 26, 44, 7); ctx.fill();
+      ctx.lineWidth = 6; poly([X - 11, -86], [X - 17, -68], [X - 16, -52]);
+      const a = wave ? Math.sin(now * 0.009) * 0.5 : 0, el = [X + 24, -95];
+      const hand = [el[0] + Math.sin(a) * 19, el[1] - Math.cos(a) * 19];
+      poly([X + 11, -86], el, hand);
+      ctx.beginPath(); ctx.arc(hand[0], hand[1], 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(X, -105, 10.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = C.BG; rr(X - 7.5, -109, 15, 6, 3); ctx.fill();
+      ctx.strokeStyle = C.route; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(X, -105, 10.5, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      ctx.lineWidth = 3; poly([X - 7, -91], [X + 7, -91]);
+    }
+
     function wheel(x, y, front) {
       const R = 21 * bs;
       ctx.strokeStyle = C.L(1); ctx.lineWidth = 4.4 * bs;
@@ -1105,87 +1189,73 @@
       if (front) { ctx.strokeStyle = C.L(0.8); ctx.lineWidth = 1.4 * bs; ctx.beginPath(); ctx.arc(x, y, 8 * bs, 0, Math.PI * 2); ctx.stroke(); }
       ctx.fillStyle = C.L(1); ctx.beginPath(); ctx.arc(x, y, 3 * bs, 0, Math.PI * 2); ctx.fill();
     }
-    function toScreen(px, py) { // body frame → screen
+    let idle = 0;
+    function toScreen(px, py) { // bike frame → screen
       const c = Math.cos(body.a), s = Math.sin(body.a);
-      return [bx + (px * c - py * s) * bs, body.y + (px * s + py * c) * bs];
+      return [bx + (px * c - py * s) * bs, body.y + idle + (px * s + py * c) * bs];
     }
-    function drawBike(geo, now) {
-      const R = 21 * bs, rearY = geo.yr, frontX = bx + geo.wb, frontY = geo.yf;
-      const idle = Math.abs(speed) < 30 && !reduced ? Math.sin(now * 0.16) * 0.25 : 0;
-      const q = clamp(Math.abs(speed) / 1600, 0, 1); // tuck as speed builds
+    function inBike(fn) { ctx.save(); ctx.translate(bx, body.y + idle); ctx.rotate(body.a); ctx.scale(bs, bs); fn(); ctx.restore(); }
+
+    function drawBike(geo, now, R) {
+      const rearY = geo.yr, frontX = bx + geo.wb, frontY = geo.yf;
+      idle = R.engine && Math.abs(speed) < 30 && !reduced ? Math.sin(now * 0.16) * 0.25 : 0;
       const INK = C.L(1), PAPER = C.BG;
 
-      // headlight beam
-      if (C.n > 0.3) {
+      if (R.engine && C.n > 0.3) {
         const [hx, hy] = toScreen(84, -50);
         const g = ctx.createLinearGradient(hx, hy, hx + 360 * u, hy);
         g.addColorStop(0, `rgba(255,214,140,${(0.42 * C.n).toFixed(3)})`); g.addColorStop(1, 'rgba(255,214,140,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(hx, hy - 3 * bs); ctx.lineTo(hx + 360 * u, gy - 26 * u); ctx.lineTo(hx + 360 * u, gy + 34 * u); ctx.lineTo(hx, hy + 3 * bs); ctx.fill();
       }
+      if (R.side) inBike(() => drawSide(R.side, 'back', now));
 
       wheel(bx, rearY, false);
-      // swingarm: body pivot to the rear axle
       const [pvx, pvy] = toScreen(30, -16);
       ctx.strokeStyle = INK; ctx.lineWidth = 3.4 * bs; ctx.lineCap = 'round'; line(pvx, pvy, bx, rearY);
-      // rear shock
       const [skx, sky] = toScreen(22, -40);
       ctx.lineWidth = 1.6 * bs; line(skx, sky, lerp(pvx, bx, 0.4), lerp(pvy, rearY, 0.4));
 
-      ctx.save(); ctx.translate(bx, body.y + idle); ctx.rotate(body.a); ctx.scale(bs, bs);
-      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-      // rear fender + tail
-      ctx.strokeStyle = INK; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(0, 0, 25, Math.PI * 1.05, Math.PI * 1.6); ctx.stroke();
-      ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(18, -40); ctx.lineTo(-4, -47); ctx.lineTo(-6, -43); ctx.lineTo(16, -35); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = C.route; ctx.fillRect(-7, -47, 4, 4);
-      // exhaust
-      ctx.strokeStyle = INK; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(46, -12); ctx.quadraticCurveTo(26, -4, 8, -12); ctx.lineTo(-6, -17); ctx.stroke();
-      ctx.lineWidth = 6; line(-4, -17, 10, -13);
-      // engine
-      ctx.fillStyle = PAPER; ctx.lineWidth = 1.6; rr(34, -36, 28, 26, 4); ctx.fill(); ctx.stroke();
-      ctx.lineWidth = 1; for (let i = 0; i < 5; i++) line(38 + i * 4.5, -33, 36 + i * 4.5, -14);
-      // frame
-      ctx.lineWidth = 2.6; line(30, -16, 42, -40); line(60, -12, 76, -48);
-      // seat, tank
-      ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(14, -40); ctx.quadraticCurveTo(28, -47, 46, -43); ctx.lineTo(44, -38); ctx.lineTo(16, -36); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = PAPER; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.moveTo(44, -41); ctx.bezierCurveTo(48, -56, 66, -58, 76, -51); ctx.lineTo(72, -39); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = C.route; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(50, -47); ctx.bezierCurveTo(56, -53, 64, -53, 71, -49); ctx.stroke();
-      // rider
-      const hip = [30, -47], sh = [54 + 5 * q, -77 + 9 * q], hd = [62 + 6 * q, -89 + 10 * q], grip = [66, -63];
-      const elbow = [(sh[0] + grip[0]) / 2 - 3, (sh[1] + grip[1]) / 2 + 6];
-      ctx.strokeStyle = INK;
-      ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(...hip); ctx.lineTo(52, -34); ctx.lineTo(40, -15); ctx.stroke();      // leg
-      ctx.lineWidth = 5; line(38, -14, 46, -14);                                                                            // boot
-      ctx.lineWidth = 13; line(hip[0], hip[1], sh[0], sh[1]);                                                               // torso
-      ctx.fillStyle = INK; rr(hip[0] - 14, hip[1] - 20 - 4 * q, 12, 20, 3); ctx.fill();                                      // backpack
-      ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(...sh); ctx.lineTo(...elbow); ctx.lineTo(...grip); ctx.stroke();      // arm
-      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(hd[0], hd[1], 9.5, 0, Math.PI * 2); ctx.fill();                       // helmet
-      ctx.strokeStyle = C.route; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(hd[0], hd[1], 9.5, Math.PI * 1.05, Math.PI * 1.75); ctx.stroke();
-      ctx.strokeStyle = PAPER; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(hd[0] + 2, hd[1] + 1, 6, -0.6, 0.5); ctx.stroke(); // visor
-      // scarf tail flutters with speed
-      ctx.strokeStyle = C.route; ctx.lineWidth = 2.4; ctx.beginPath();
-      const fl = Math.sin(now * 0.02) * (2 + q * 3);
-      ctx.moveTo(sh[0] - 2, sh[1] + 2); ctx.quadraticCurveTo(sh[0] - 14 - q * 6, sh[1] - 2 + fl, sh[0] - 24 - q * 14, sh[1] + 4 - fl); ctx.stroke();
-      ctx.restore();
+      inBike(() => {
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        ctx.strokeStyle = INK; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, 25, Math.PI * 1.05, Math.PI * 1.6); ctx.stroke();
+        ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(18, -40); ctx.lineTo(-4, -47); ctx.lineTo(-6, -43); ctx.lineTo(16, -35); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = R.engine ? C.route : C.T(0.5); ctx.fillRect(-7, -47, 4, 4);
+        ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(46, -12); ctx.quadraticCurveTo(26, -4, 8, -12); ctx.lineTo(-6, -17); ctx.stroke();
+        ctx.lineWidth = 6; line(-4, -17, 10, -13);
+        if (R.parked) { ctx.lineWidth = 2.2; line(36, -10, 24, 21); }                      // side stand
+        ctx.fillStyle = PAPER; ctx.lineWidth = 1.6; rr(34, -36, 28, 26, 4); ctx.fill(); ctx.stroke();
+        ctx.lineWidth = 1; for (let i = 0; i < 5; i++) line(38 + i * 4.5, -33, 36 + i * 4.5, -14);
+        ctx.lineWidth = 2.6; line(30, -16, 42, -40); line(60, -12, 76, -48);
+        ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(14, -40); ctx.quadraticCurveTo(28, -47, 46, -43); ctx.lineTo(44, -38); ctx.lineTo(16, -36); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = PAPER; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(44, -41); ctx.bezierCurveTo(48, -56, 66, -58, 76, -51); ctx.lineTo(72, -39); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = C.route; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(50, -47); ctx.bezierCurveTo(56, -53, 64, -53, 71, -49); ctx.stroke();
+      });
 
       wheel(frontX, frontY, true);
-      // fork: headstock to the front axle
       const [hsx, hsy] = toScreen(76, -56);
-      ctx.strokeStyle = C.L(1); ctx.lineWidth = 3.6 * bs; ctx.lineCap = 'round'; line(hsx, hsy, frontX, frontY);
-      ctx.save(); ctx.translate(bx, body.y + idle); ctx.rotate(body.a); ctx.scale(bs, bs);
-      ctx.strokeStyle = INK; ctx.lineWidth = 2.4; line(74, -60, 64, -64); line(72, -60, 70, -70);
-      ctx.beginPath(); ctx.arc(70, -72, 2.2, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = C.n > 0.3 ? WARM : PAPER; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(84, -50, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(96, 0, 25, Math.PI * 1.25, Math.PI * 1.6); ctx.stroke();
-      ctx.restore();
+      ctx.strokeStyle = INK; ctx.lineWidth = 3.6 * bs; ctx.lineCap = 'round'; line(hsx, hsy, frontX, frontY);
+      inBike(() => {
+        ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 2.4;
+        line(76, -56, 74, -68); line(74, -68, 66, -67);
+        ctx.beginPath(); ctx.arc(76, -74, 2.2, 0, Math.PI * 2); ctx.stroke(); line(75, -68, 76, -72);
+        ctx.fillStyle = R.engine && C.n > 0.3 ? WARM : PAPER; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(84, -50, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(96, 0, 25, Math.PI * 1.25, Math.PI * 1.6); ctx.stroke();
+      });
+
+      if (R.side || R.front) inBike(() => {
+        const sq = R.squash === undefined ? 1 : Math.max(0.02, R.squash), cx = R.side ? R.side.hip[0] : R.front;
+        ctx.translate(cx, 0); ctx.scale(sq, 1); ctx.translate(-cx, 0);
+        R.side ? drawSide(R.side, 'front', now) : drawFront(R.front, now, R.wave);
+      });
       ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
     }
 
-    function puffsStep(dt, now) {
+    function puffsStep(dt, R) {
       if (reduced) return;
       puffT -= dt;
-      if (puffT < 0) {
+      if (R.engine && puffT < 0) {
         puffT = Math.abs(speed) > 60 ? 70 : 220;
         const [ex, ey] = toScreen(-8, -16);
         puffs.push({ x: dist + (ex - bx) / u, y: ey, r: 2 * bs, a: Math.abs(speed) > 60 ? 0.45 : 0.3 });
@@ -1227,6 +1297,8 @@
       }
     }
     const len1 = leg1.getTotalLength(), len2 = leg2.getTotalLength();
+    const CARD_OF = [0, 1, 2, -1, 3, 4]; // the drive south has no card
+    const stripAt = stripBtns.map(b => Number(b.dataset.p));
     let lastCh = -1;
     function hud(f, now) {
       let kmh = Math.round(clamp(Math.abs(speed) * 0.05, 0, 199));
@@ -1234,30 +1306,33 @@
       gSpeed.textContent = kmh;
       gNeedle.setAttribute('transform', `rotate(${(-120 + Math.min(kmh, 165) / 160 * 240).toFixed(1)} 60 60)`);
       const d = piecewise(DATES, f), y = Math.floor(d + 1e-6), m = Math.min(11, Math.floor((d - y) * 12));
-      gDate.textContent = f >= CH[5] ? 'NOW' : `${MONTHS[m]} ${y}`;
-      gTrip.textContent = Math.round(f * 1240).toLocaleString('en-IN') + ' km';
-      let ch = 0; for (let i = 0; i < 6; i++) if (f >= CH[i] - 0.004) ch = i;
-      const toGo = Math.round(840 * clamp(1 - (f - CH[3]) / (CH[4] - CH[3]), 0, 1));
-      gPlace.textContent = ['Mumbai', 'Western Ghats', 'Pune', `NH48 · ${toGo} km to go`, 'Bengaluru', 'Off the map'][ch];
+      gDate.textContent = pS >= P_STOP ? 'NOW' : `${MONTHS[m]} ${y}`;
+      gTrip.textContent = Math.round(f / WF_STOP * 1240).toLocaleString('en-IN') + ' km';
+      let ch = 0; for (let i = 0; i < 5; i++) if (f >= CH[i] - 0.004) ch = i;
+      if (pS >= P_STOP) ch = 5;
+      gPlace.textContent = ['Mumbai', 'Pune', 'Pune', 'Pune → Bengaluru', 'Bengaluru', 'Bengaluru'][ch];
       let pt;
       if (f < CH[1]) pt = leg1.getPointAtLength(len1 * f / CH[1]);
-      else if (f < CH[3]) { const a = now * 0.002; pt = { x: 24.7 + Math.cos(a) * 2.4, y: 15.5 + Math.sin(a) * 2.4 }; } // weekend loops in the Ghats
+      else if (f < CH[3]) { const a = now * 0.002; pt = { x: 24.7 + Math.cos(a) * 2.4, y: 15.5 + Math.sin(a) * 2.4 }; }
       else if (f < CH[4]) pt = leg2.getPointAtLength(len2 * (f - CH[3]) / (CH[4] - CH[3]));
       else pt = { x: 92.5, y: 93.3 };
       gmDot.setAttribute('cx', pt.x.toFixed(2)); gmDot.setAttribute('cy', pt.y.toFixed(2));
-      stripFill.style.transform = `scaleX(${f.toFixed(4)})`;
+      stripFill.style.transform = `scaleX(${pS.toFixed(4)})`;
       if (ch !== lastCh) {
-        cards.forEach((c, i) => c.classList.toggle('on', i === ch));
-        stripBtns.forEach((b, i) => b.classList.toggle('on', i === ch));
+        cards.forEach((c, i) => c.classList.toggle('on', i === CARD_OF[ch]));
         lastCh = ch;
       }
-      hint.classList.toggle('gone', f > 0.006);
+      let seg = -1; stripAt.forEach((s, i) => { if (pS >= s - 0.002) seg = i; });
+      if (ch === 3) seg = -1;
+      stripBtns.forEach((b, i) => b.classList.toggle('on', i === seg));
+      hint.classList.toggle('gone', pS > 0.003);
     }
 
     function render(now, dt) {
+      const geo = physics(dt);
       const f = clamp(dist / WORLD, 0, 1);
       colours(f);
-      const geo = physics(dt);
+      const R = riderState();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       drawSky(f, now);
       drawConstellations(now);
@@ -1267,8 +1342,8 @@
       drawSkyline(now);
       drawObjects(now);
       drawRoad();
-      puffsStep(dt, now);
-      drawBike(geo, now);
+      puffsStep(dt, R);
+      drawBike(geo, now, R);
       drawForeground();
       speedLines();
       hud(f, now);
@@ -1284,15 +1359,14 @@
     function start() { if (!running) { running = true; last = 0; requestAnimationFrame(frame); } }
     function measure() {
       const r = sec.getBoundingClientRect();
-      const total = r.height - innerHeight;
-      target = clamp(-r.top / total, 0, 1) * WORLD;
-      visible = r.top < innerHeight && r.bottom > 0;
+      pT = clamp(-r.top / (r.height - innerHeight), 0, 1);
+      const visible = r.top < innerHeight && r.bottom > 0;
       if (visible && !document.hidden) start(); else running = false;
     }
 
-    stripBtns.forEach((b, i) => b.addEventListener('click', () => {
-      const r = sec.getBoundingClientRect(), total = r.height - innerHeight;
-      scrollTo({ top: scrollY + r.top + (CH[i] + (i ? 0.012 : 0)) * total, behavior: reduced ? 'auto' : 'smooth' });
+    stripBtns.forEach(b => b.addEventListener('click', () => {
+      const r = sec.getBoundingClientRect(), p = Number(b.dataset.p);
+      scrollTo({ top: scrollY + r.top + (p ? p + 0.008 : 0) * (r.height - innerHeight), behavior: reduced ? 'auto' : 'smooth' });
     }));
     addEventListener('scroll', measure, { passive: true });
     addEventListener('resize', () => { resize(); measure(); });
@@ -1300,7 +1374,7 @@
     document.addEventListener('palette', () => { if (!running) render(performance.now(), 16); });
     resize();
     measure();
-    dist = target;
+    pS = pT; dist = wfOf(pS) * WORLD;
     render(performance.now(), 16);
   })();
 })();

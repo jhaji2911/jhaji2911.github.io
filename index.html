@@ -251,11 +251,11 @@
         <h3>Ghost<em>Key</em></h3>
         <p class="exp-lede">Agents send the ghost. Servers get the key. Your AI agent never holds a real API key, so it can't leak one.</p>
         <ul class="facts">
-          <li>The agent gets a placeholder like <code>GHOST::openai-prod</code>. A local TLS proxy swaps in the real secret on the wire.</li>
-          <li>File and env vaults, an audit log and a credential scanner. Installs with Homebrew.</li>
-          <li>Its sibling, Ouroboros, does the same swap inside the kernel with a cgroup eBPF egress hook.</li>
+          <li>One command, <code>ghostkey run -- claude</code>, moves the keys an agent could read into the OS keychain and hands it placeholders like <code>GHOST::openai</code>.</li>
+          <li>A local proxy swaps the real key back in only for that key's own API host, over post-quantum TLS where the API supports it. A live dashboard shows every use and every block.</li>
+          <li>A browser extension does the same for personal data in ChatGPT, Claude and Gemini. Its sibling, Ouroboros, does the agent swap inside the kernel with a cgroup eBPF egress hook.</li>
         </ul>
-        <p class="exp-links"><a href="https://github.com/jhaji2911/GhostKey" target="_blank" rel="noopener">GhostKey <span aria-hidden="true">↗</span></a><a href="https://github.com/jhaji2911/ouroboros" target="_blank" rel="noopener">Ouroboros <span aria-hidden="true">↗</span></a></p>
+        <p class="exp-links"><a href="https://ghostkey.pune411.workers.dev" target="_blank" rel="noopener">Site &amp; demo <span aria-hidden="true">↗</span></a><a href="https://github.com/jhaji2911/GhostKey" target="_blank" rel="noopener">GhostKey <span aria-hidden="true">↗</span></a><a href="https://github.com/jhaji2911/ouroboros" target="_blank" rel="noopener">Ouroboros <span aria-hidden="true">↗</span></a></p>
       </div>
     </article>
 
